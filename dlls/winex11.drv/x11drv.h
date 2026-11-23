@@ -552,6 +552,7 @@ enum x11drv_atoms
     XATOM__NET_WM_WINDOW_TYPE_UTILITY,
     XATOM__NET_WM_WINDOW_TYPE_DROPDOWN_MENU,
     XATOM__NET_WORKAREA,
+    XATOM__NET_DESKTOP_GEOMETRY,
     XATOM__GTK_WORKAREAS_D0,
     XATOM__XEMBED,
     XATOM__XEMBED_INFO,
@@ -801,6 +802,7 @@ extern int X11DRV_check_error(void);
 extern POINT virtual_screen_to_root( INT x, INT y );
 extern POINT root_to_virtual_screen( INT x, INT y );
 extern RECT get_host_primary_monitor_rect(void);
+extern RECT get_host_desktop_rect(void);
 extern RECT get_work_area( const RECT *monitor_rect );
 extern unsigned int xinerama_get_screen_rects( RECT **rects );
 extern BOOL xinerama_get_fullscreen_monitors( const RECT *rect, unsigned int *generation, long *indices );

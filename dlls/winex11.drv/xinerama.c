@@ -104,6 +104,14 @@ static int query_screens(void)
             monitors[i].rcMonitor.right  = screens[i].x_org + screens[i].width;
             monitors[i].rcMonitor.bottom = screens[i].y_org + screens[i].height;
             monitors[i].dwFlags          = 0;
+            if (IsRectEmpty( &monitors[i].rcMonitor ))
+            {
+                /* Rootless Xwayland servers can report a zero-sized screen; substitute the
+                 * window manager's desktop size so that callers get a usable monitor rect. */
+                RECT desktop = get_host_desktop_rect();
+                SetRect( &monitors[i].rcMonitor, screens[i].x_org, screens[i].y_org,
+                         screens[i].x_org + desktop.right, screens[i].y_org + desktop.bottom );
+            }
             monitors[i].rcWork           = get_work_area( &monitors[i].rcMonitor );
         }
 
@@ -360,6 +368,13 @@ void xinerama_init( unsigned int width, unsigned int height )
     SetRect( &rect, 0, 0, width, height );
     if (!query_screens())
     {
+        if (IsRectEmpty( &rect ))
+        {
+            /* Rootless Xwayland servers can report a zero-sized screen; substitute the
+             * window manager's desktop size so that callers get a usable monitor rect. */
+            RECT desktop = get_host_desktop_rect();
+            SetRect( &rect, 0, 0, desktop.right, desktop.bottom );
+        }
         default_monitor.rcMonitor = rect;
         default_monitor.rcWork = get_work_area( &default_monitor.rcMonitor );
         nb_monitors = 1;

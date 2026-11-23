@@ -306,6 +306,34 @@ RECT get_host_primary_monitor_rect(void)
     return rect;
 }
 
+/* Get the desktop size from the window manager when the host exposes no monitor at all
+ * (e.g. rootless Xwayland servers that don't advertise any RandR output). Read the EWMH
+ * _NET_DESKTOP_GEOMETRY root property, with a sane default when it is absent or empty. */
+RECT get_host_desktop_rect( void )
+{
+    unsigned long count, remaining;
+    Atom type;
+    int format;
+    unsigned char *prop = NULL;
+    RECT rect = {0, 0, 1920, 1080};
+
+    if (!XGetWindowProperty( gdi_display, DefaultRootWindow( gdi_display ),
+                             x11drv_atom( _NET_DESKTOP_GEOMETRY ), 0, 2, False, XA_CARDINAL,
+                             &type, &format, &count, &remaining, &prop )
+            && type == XA_CARDINAL && format == 32 && count == 2)
+    {
+        const long *values = (const long *)prop;
+
+        if (values[0] > 0 && values[1] > 0)
+        {
+            rect.right = values[0];
+            rect.bottom = values[1];
+        }
+    }
+    if (prop) XFree( prop );
+    return rect;
+}
+
 /* _NET_WORKAREA is a single rectangle for the whole screen. With several monitors, a side
  * of it that lies inside more than one monitor is taken to come from a panel on the monitor
  * whose edge is nearest to it, and the other monitors keep their edge. */
@@ -457,6 +485,7 @@ UINT X11DRV_UpdateDisplayDevices( const struct gdi_device_manager *device_manage
             x11drv_settings_id settings_id;
             BOOL is_primary = adapters[adapter].state_flags & DISPLAY_DEVICE_PRIMARY_DEVICE;
             UINT dpi = NtUserGetSystemDpiForProcess( NULL );
+            RECT monitor_rect = {0, 0, 0, 0};
 
             sprintf( buffer, "%04lx", adapters[adapter].id );
             device_manager->add_source( buffer, adapters[adapter].state_flags, dpi, param );
@@ -468,6 +497,7 @@ UINT X11DRV_UpdateDisplayDevices( const struct gdi_device_manager *device_manage
             for (monitor = 0; monitor < monitor_count; monitor++)
                 device_manager->add_monitor( &monitors[monitor], param );
 
+            if (monitor_count) monitor_rect = monitors[0].rc_monitor;
             host_handler.free_monitors( monitors, monitor_count );
 
             /* Get the settings handler id for the adapter */
@@ -482,6 +512,32 @@ UINT X11DRV_UpdateDisplayDevices( const struct gdi_device_manager *device_manage
                 device_manager->add_modes( &current_mode, mode_count, &modes->mode, param );
                 free( modes );
             }
+            else
+            {
+                /* The settings handler may be unable to report any mode (e.g. the XRandR 1.0
+                 * handler sees no screen sizes on rootless Xwayland servers that don't advertise
+                 * a RandR output). The win32u display device database rejects sources without at
+                 * least one mode, which would leave EnumDisplayDevices() empty, make
+                 * MonitorFromWindow() fail and break DXGI device creation with
+                 * DXGI_ERROR_NOT_FOUND. Synthesize a single mode from the monitor geometry known
+                 * to the host display handler, falling back to the window manager's desktop size. */
+                if (!current_mode.dmPelsWidth || !current_mode.dmPelsHeight)
+                {
+                    RECT desktop = get_host_desktop_rect();
+                    if (IsRectEmpty( &monitor_rect )) SetRect( &monitor_rect, 0, 0, desktop.right, desktop.bottom );
+                    current_mode.dmFields = DM_DISPLAYORIENTATION | DM_BITSPERPEL | DM_PELSWIDTH |
+                                            DM_PELSHEIGHT | DM_DISPLAYFLAGS | DM_DISPLAYFREQUENCY | DM_POSITION;
+                    current_mode.dmDisplayOrientation = DMDO_DEFAULT;
+                    current_mode.dmBitsPerPel = screen_bpp;
+                    current_mode.dmPelsWidth = monitor_rect.right - monitor_rect.left;
+                    current_mode.dmPelsHeight = monitor_rect.bottom - monitor_rect.top;
+                    current_mode.dmDisplayFlags = 0;
+                    current_mode.dmDisplayFrequency = 60;
+                    current_mode.dmPosition.x = monitor_rect.left;
+                    current_mode.dmPosition.y = monitor_rect.top;
+                }
+                device_manager->add_modes( &current_mode, 1, &current_mode, param );
+            }
         }
 
         current_adapter_count += adapter_count;
@@ -489,5 +545,41 @@ UINT X11DRV_UpdateDisplayDevices( const struct gdi_device_manager *device_manage
     }
 
     host_handler.free_gpus( gpus, gpu_count );
+
+    if (!current_adapter_count)
+    {
+        /* The window system does not expose any display device (e.g. rootless Xwayland servers
+         * that don't advertise any RandR output). Without at least one source and monitor in the
+         * display device database, EnumDisplayDevices() returns nothing, MonitorFromWindow() fails
+         * and DXGI device creation fails with DXGI_ERROR_NOT_FOUND, so synthesize a primary
+         * monitor covering the host desktop for applications that require one. */
+        static const struct pci_id empty_pci = {0};
+        struct gdi_monitor monitor = {0};
+        DEVMODEW current_mode = {.dmSize = sizeof(current_mode)};
+        RECT desktop = get_host_desktop_rect();
+
+        FIXME( "no display devices via %s, synthesizing fallback monitor %ux%u\n",
+               debugstr_a( host_handler.name ), (unsigned int)desktop.right, (unsigned int)desktop.bottom );
+
+        if (!gpu_count) device_manager->add_gpu( "Fallback", &empty_pci, NULL, param );
+
+        device_manager->add_source( "Fallback",
+                DISPLAY_DEVICE_ATTACHED_TO_DESKTOP | DISPLAY_DEVICE_PRIMARY_DEVICE,
+                NtUserGetSystemDpiForProcess( NULL ), param );
+
+        SetRect( &monitor.rc_monitor, 0, 0, desktop.right, desktop.bottom );
+        monitor.rc_work = monitor.rc_monitor;
+        device_manager->add_monitor( &monitor, param );
+
+        current_mode.dmFields = DM_DISPLAYORIENTATION | DM_BITSPERPEL | DM_PELSWIDTH | DM_PELSHEIGHT |
+                                DM_DISPLAYFLAGS | DM_DISPLAYFREQUENCY | DM_POSITION;
+        current_mode.dmDisplayOrientation = DMDO_DEFAULT;
+        current_mode.dmBitsPerPel = screen_bpp;
+        current_mode.dmPelsWidth = desktop.right;
+        current_mode.dmPelsHeight = desktop.bottom;
+        current_mode.dmDisplayFrequency = 60;
+        device_manager->add_modes( &current_mode, 1, &current_mode, param );
+    }
+
     return STATUS_SUCCESS;
 }

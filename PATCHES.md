@@ -3154,6 +3154,26 @@ This is the recommended branch. What it changes, by subsystem:
   branch hides that one export inside the plug-in hosts, so those plugins take the Direct2D
   path again. **On by default for the DAWs listed in `wine.inf`**, off elsewhere — see the
   note below
+- **winex11 display devices on rootless Xwayland without RandR output**: a rootless
+  Xwayland server that advertises no RandR output and reports a `0x0` screen — the
+  Xwayland KWin starts under Wayland — left the display device database empty end to
+  end. Xinerama became the display handler with a zero-sized monitor, the XRandR 1.0
+  settings handler reports no screen sizes, `X11DRV_UpdateDisplayDevices()` had no mode
+  to hand over and win32u's `read_source_from_registry()` refuses a source without at
+  least one mode: `EnumDisplayDevices()` returned nothing, `MonitorFromWindow()` failed
+  for every window and dxgi answered `DXGI_ERROR_NOT_FOUND` — win32u logged `Failed to
+  read display config.` and Nuendo 15 painted half its window before the DXGI path
+  died. New `get_host_desktop_rect()` reads the EWMH `_NET_DESKTOP_GEOMETRY` property
+  (new atom; default 1920x1080). The two zero-sized Xinerama monitor paths substitute
+  it; a source whose settings handler reports no modes gets one synthesized mode at the
+  monitor geometry — desktop size, `screen_bpp`, 60 Hz, positioned at the monitor
+  origin — and when the window system exposes no adapter at all the driver synthesizes
+  a whole fallback gpu/source/monitor/mode set instead of shipping an empty database.
+  Verified on the KWin Wayland session with a probe and with Nuendo 15: one monitor
+  `\\.\DISPLAY1` attached and primary at 1920x1080, `SM_CXSCREEN`/`SM_CYSCREEN` and the
+  work area correct, `MonitorFromWindow()` answers it, and the application renders
+  complete — the empty project starts with the full UI, and the old build half-painted
+  the same window (2026-11-23).
 
 ### Note: JUCE 8.0.13+ and the hidden `wine_get_version` export
 
