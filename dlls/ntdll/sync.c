@@ -515,6 +515,18 @@ void WINAPI RtlInitializeSRWLock( RTL_SRWLOCK *lock )
 void WINAPI RtlAcquireSRWLockExclusive( RTL_SRWLOCK *lock )
 {
     union { RTL_SRWLOCK *rtl; struct srw_lock *s; LONG *l; } u = { lock };
+    union { struct srw_lock s; LONG l; } old, new;
+
+    /* Fast path: uncontended acquisition */
+    old.s = *u.s;
+    if (!old.s.owners && !(old.s.exclusive_waiters & 1))
+    {
+        new = old;
+        new.s.owners = 1;
+        new.s.exclusive_waiters |= 1;
+        if (InterlockedCompareExchange( u.l, new.l, old.l ) == old.l)
+            return;
+    }
 
     InterlockedExchangeAdd16( &u.s->exclusive_waiters, 2 );
 
@@ -631,7 +643,12 @@ void WINAPI RtlReleaseSRWLockShared( RTL_SRWLOCK *lock )
     } while (InterlockedCompareExchange( u.l, new.l, old.l ) != old.l);
 
     if (!new.s.owners)
-        RtlWakeAddressSingle( &u.s->owners );
+    {
+        if (new.s.exclusive_waiters)
+            RtlWakeAddressSingle( &u.s->owners );
+        else
+            RtlWakeAddressAll( u.s );
+    }
 }
 
 /***********************************************************************

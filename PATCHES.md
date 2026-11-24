@@ -26,6 +26,19 @@ and run stable in production use.
 
 This is the recommended branch. What it changes, by subsystem:
 
+- **NTDLL SRWLock deadlock & throughput fix** (`dlls/ntdll/sync.c`):
+  Fixes a critical stall in audio applications and lockstep multi-threading
+  (Steinberg Nuendo / Cubase DSP worker threadpool):
+  1. In `RtlReleaseSRWLockShared`: when the last shared owner leaves and there
+     are no exclusive waiters (`exclusive_waiters == 0`), wake shared waiters via
+     `RtlWakeAddressAll(u.s)` instead of `RtlWakeAddressSingle(&u.s->owners)`.
+     Exclusive waiters sleep on `&u.s->owners`, while shared waiters sleep on `u.s`;
+     waking `&u.s->owners` when `exclusive_waiters == 0` is a dead no-op that leaves
+     all shared threads permanently stranded asleep.
+  2. In `RtlAcquireSRWLockExclusive`: added an uncontended CAS fast-path when the
+     lock is unowned (`!old.s.owners && !(old.s.exclusive_waiters & 1)`), avoiding
+     unnecessary waiter count increments and severe lock contention during barrier
+     flips.
 - **D2D1 rendering**: the geometry pipeline that started as `d2d1-v6` — path geometry
   arcs, iterative constrained Delaunay triangulation with cycle detection, miter limits,
   shader-based antialiasing for fills, outlines and text, correct stroke joins,
