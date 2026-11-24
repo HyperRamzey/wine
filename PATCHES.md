@@ -3174,6 +3174,18 @@ This is the recommended branch. What it changes, by subsystem:
   work area correct, `MonitorFromWindow()` answers it, and the application renders
   complete — the empty project starts with the full UI, and the old build half-painted
   the same window (2026-11-23).
+- **d2d1 bitmaps larger than the maximum texture size**: Direct2D accepts bitmaps
+  beyond `D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION` (16384 px per side) and expects the
+  driver to tile them; wine keeps one texture per bitmap, so the oversized filmstrips
+  VSTGUI plug-ins ship failed in `d2d_bitmap_create()` when the pixels come from the
+  application (the plain `CreateBitmap` path and the WIC copy path, which feeds it a
+  CPU buffer). For BGRA/RGBA bitmaps with source data `d2d_bitmap_create()` now
+  bilinear-downscales the pixels to fit the limit (`d2d_bitmap_downscale()`), creates
+  the texture at the scaled size and restores the original dimensions as the bitmap's
+  `pixel_size`, so the application keeps seeing — and drawing with — its original
+  coordinates; a WARN names both sizes whenever the path fires. Verified with a mingw
+  probe: a 20000x64 BGRA bitmap creates, reports 20000x64 through `GetPixelSize()`,
+  and a 1024x64 control bitmap is untouched (2026-11-24).
 
 ### Note: JUCE 8.0.13+ and the hidden `wine_get_version` export
 
