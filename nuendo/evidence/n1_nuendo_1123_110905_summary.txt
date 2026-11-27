@@ -1,0 +1,68 @@
+=== N1 nuendo render-test log summary (n1_nuendo_1123_110905) ===
+--- dxgi/d3d/d2d/dcomp warns:
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+--- wintrust/loader failures:
+0024:warn:file:NtCreateFile L"\\??\\C:\\Program Files\\Steinberg\\Nuendo 15\\WINTRUST.dll" not found (c0000034)
+0140:warn:file:NtCreateFile L"\\??\\C:\\Program Files\\Common Files\\Steinberg\\Activation Manager\\WINTRUST.dll" not found (c0000034)
+--- monitor/device lines:
+0078:warn:x11drv:get_work_area _GTK_WORKAREAS is not supported, fallback to _NET_WORKAREA. Work areas may be incorrect on multi-monitor systems.
+0034:warn:x11drv:get_work_area _GTK_WORKAREAS is not supported, fallback to _NET_WORKAREA. Work areas may be incorrect on multi-monitor systems.
+0024:warn:x11drv:get_work_area _GTK_WORKAREAS is not supported, fallback to _NET_WORKAREA. Work areas may be incorrect on multi-monitor systems.
+0024:fixme:dwrite:dwritefactory_CreateMonitorRenderingParams (0000000000000001): monitor setting ignored
+0140:warn:x11drv:get_work_area _GTK_WORKAREAS is not supported, fallback to _NET_WORKAREA. Work areas may be incorrect on multi-monitor systems.
+0148:warn:x11drv:get_work_area _GTK_WORKAREAS is not supported, fallback to _NET_WORKAREA. Work areas may be incorrect on multi-monitor systems.
+--- last 25 lines:
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0130:warn:d3d:wined3d_texture_load_location Operation requires 0x1 access, but texture only has 0x6.
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)
+0024:warn:file:NtQueryAttributesFile L"\\??\\C:\\users\\sanjxz\\Documents\\Steinberg\\CrashDumps\\Nuendo 15.0.40 64bit2026.11.23 7.58.46.130.was-sent-to-steinberg-logging-server.dmp" not found (c0000034)

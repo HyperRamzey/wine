@@ -1,0 +1,12 @@
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+pci id for fd 41: 10de:2f04, driver (null)
+pci id for fd 42: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+pci id for fd 41: 10de:2f04, driver (null)
+pci id for fd 42: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+0158:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0158:fixme:dxgi:DXGID3D10CreateDevice Ignoring flags 0x20.
+0158:fixme:dwrite:dwritefactory_CreateMonitorRenderingParams (0000000000000001): monitor setting ignored

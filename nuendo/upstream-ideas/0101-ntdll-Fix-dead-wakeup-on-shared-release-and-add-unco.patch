@@ -1,0 +1,87 @@
+From 8e4aca1e49f01abc3ba78d4ba91af2737f0eba8f Mon Sep 17 00:00:00 2001
+From: Sanjxz <36453187+HyperRamzey@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 19:38:10 +0300
+Subject: [PATCH] ntdll: Fix dead wakeup on shared release and add uncontended
+ fast-path in SRW locks.
+
+In RtlReleaseSRWLockShared, when the last shared owner releases the lock
+and there are no exclusive waiters, calling RtlWakeAddressSingle on &u.s->owners
+is a no-op because shared waiters sleep on u.s while exclusive waiters sleep
+on &u.s->owners. This leaves all shared waiters stranded asleep indefinitely.
+Check if exclusive_waiters is non-zero; if so, wake an exclusive waiter on
+&u.s->owners, otherwise wake all shared waiters on u.s (matching the logic
+in RtlReleaseSRWLockExclusive).
+
+Additionally, add an uncontended CAS fast-path in RtlAcquireSRWLockExclusive
+to acquire the lock immediately without incrementing exclusive_waiters,
+preventing false waiter spikes and contention in lockstep double-buffer
+barriers (such as Steinberg's multi-processing task pool).
+---
+ PATCHES.md        | 13 +++++++++++++
+ dlls/ntdll/sync.c | 19 ++++++++++++++++++-
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/PATCHES.md b/PATCHES.md
+index c0bafe0c9fa..7197077e6e2 100644
+--- a/PATCHES.md
++++ b/PATCHES.md
+@@ -26,6 +26,19 @@ and run stable in production use.
+ 
+ This is the recommended branch. What it changes, by subsystem:
+ 
++- **NTDLL SRWLock deadlock & throughput fix** (`dlls/ntdll/sync.c`):
++  Fixes a critical stall in audio applications and lockstep multi-threading
++  (Steinberg Nuendo / Cubase DSP worker threadpool):
++  1. In `RtlReleaseSRWLockShared`: when the last shared owner leaves and there
++     are no exclusive waiters (`exclusive_waiters == 0`), wake shared waiters via
++     `RtlWakeAddressAll(u.s)` instead of `RtlWakeAddressSingle(&u.s->owners)`.
++     Exclusive waiters sleep on `&u.s->owners`, while shared waiters sleep on `u.s`;
++     waking `&u.s->owners` when `exclusive_waiters == 0` is a dead no-op that leaves
++     all shared threads permanently stranded asleep.
++  2. In `RtlAcquireSRWLockExclusive`: added an uncontended CAS fast-path when the
++     lock is unowned (`!old.s.owners && !(old.s.exclusive_waiters & 1)`), avoiding
++     unnecessary waiter count increments and severe lock contention during barrier
++     flips.
+ - **D2D1 rendering**: the geometry pipeline that started as `d2d1-v6` — path geometry
+   arcs, iterative constrained Delaunay triangulation with cycle detection, miter limits,
+   shader-based antialiasing for fills, outlines and text, correct stroke joins,
+diff --git a/dlls/ntdll/sync.c b/dlls/ntdll/sync.c
+index 0b3314fa16f..9daa29270a4 100644
+--- a/dlls/ntdll/sync.c
++++ b/dlls/ntdll/sync.c
+@@ -515,6 +515,18 @@ void WINAPI RtlInitializeSRWLock( RTL_SRWLOCK *lock )
+ void WINAPI RtlAcquireSRWLockExclusive( RTL_SRWLOCK *lock )
+ {
+     union { RTL_SRWLOCK *rtl; struct srw_lock *s; LONG *l; } u = { lock };
++    union { struct srw_lock s; LONG l; } old, new;
++
++    /* Fast path: uncontended acquisition */
++    old.s = *u.s;
++    if (!old.s.owners && !(old.s.exclusive_waiters & 1))
++    {
++        new = old;
++        new.s.owners = 1;
++        new.s.exclusive_waiters |= 1;
++        if (InterlockedCompareExchange( u.l, new.l, old.l ) == old.l)
++            return;
++    }
+ 
+     InterlockedExchangeAdd16( &u.s->exclusive_waiters, 2 );
+ 
+@@ -631,7 +643,12 @@ void WINAPI RtlReleaseSRWLockShared( RTL_SRWLOCK *lock )
+     } while (InterlockedCompareExchange( u.l, new.l, old.l ) != old.l);
+ 
+     if (!new.s.owners)
+-        RtlWakeAddressSingle( &u.s->owners );
++    {
++        if (new.s.exclusive_waiters)
++            RtlWakeAddressSingle( &u.s->owners );
++        else
++            RtlWakeAddressAll( u.s );
++    }
+ }
+ 
+ /***********************************************************************
+-- 
+2.56.1
+

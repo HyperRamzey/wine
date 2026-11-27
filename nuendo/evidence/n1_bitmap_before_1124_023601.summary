@@ -1,0 +1,74 @@
+phase=before start=2026-11-24T02:36:01+03:00
+=== compile (mingw) ===
+bitmaptest.cpp: In function ‘int main()’:
+bitmaptest.cpp:51:27: error: invalid initialization of reference of type ‘const IID&’ {aka ‘const GUID&’} from expression of type ‘const GUID*’
+   51 |     hr = CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/x86_64-w64-mingw32/include/objbase.h:14,
+                 from /usr/x86_64-w64-mingw32/include/ole2.h:17,
+                 from /usr/x86_64-w64-mingw32/include/wtypes.h:13,
+                 from /usr/x86_64-w64-mingw32/include/winscard.h:10,
+                 from /usr/x86_64-w64-mingw32/include/windows.h:97,
+                 from bitmaptest.cpp:21:
+/usr/x86_64-w64-mingw32/include/combaseapi.h:258:38: note: in passing argument 1 of ‘HRESULT CoCreateInstance(const IID&, LPUNKNOWN, DWORD, const IID&, void**)’
+  258 | WINOLEAPI CoCreateInstance (REFCLSID rclsid, LPUNKNOWN pUnkOuter, DWORD dwClsContext, REFIID riid, LPVOID *ppv);
+      |                                      ^
+bitmaptest.cpp:57:10: error: ‘IWICImagingFactory_CreateBitmap’ was not declared in this scope
+   57 |     hr = IWICImagingFactory_CreateBitmap(wic, 64, 64, &GUID_WICPixelFormat32bppBGRA,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:61:47: error: ‘RenderTarget’ is not a member of ‘D2D1’
+   61 |     D2D1_RENDER_TARGET_PROPERTIES rtp = D2D1::RenderTarget(
+      |                                               ^~~~~~~~~~~~
+bitmaptest.cpp:62:41: error: ‘D2D1_DEFAULT_DPI’ was not declared in this scope; did you mean ‘DDC_DEFAULT’?
+   62 |             DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_DEFAULT_DPI, D2D1_DEFAULT_DPI,
+      |                                         ^~~~~~~~~~~~~~~~
+      |                                         DDC_DEFAULT
+bitmaptest.cpp:65:10: error: ‘ID2D1Factory_CreateWicBitmapRenderTarget’ was not declared in this scope
+   65 |     hr = ID2D1Factory_CreateWicBitmapRenderTarget(factory, wicbmp, rtp, &rt);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:70:27: error: ‘D2D1_USAGE_DONT_CARE’ was not declared in this scope
+   70 |             96.0f, 96.0f, D2D1_USAGE_DONT_CARE);
+      |                           ^~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:77:14: error: ‘ID2D1RenderTarget_CreateBitmap’ was not declared in this scope
+   77 |         hr = ID2D1RenderTarget_CreateBitmap(rt, D2D1::SizeU(w, h), data, pitch, &bp, &bmp);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:80:25: error: ‘ID2D1Bitmap_GetSize’ was not declared in this scope
+   80 |         D2D1_SIZE_U s = ID2D1Bitmap_GetSize(bmp);
+      |                         ^~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:81:25: error: ‘ID2D1Bitmap_GetPixelSize’ was not declared in this scope
+   81 |         D2D1_SIZE_U p = ID2D1Bitmap_GetPixelSize(bmp);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:83:9: error: ‘ID2D1Bitmap_Release’ was not declared in this scope; did you mean ‘ID2D1BitmapBrush’?
+   83 |         ID2D1Bitmap_Release(bmp); bmp = NULL;
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         ID2D1BitmapBrush
+bitmaptest.cpp:97:14: error: ‘ID2D1RenderTarget_CreateBitmap’ was not declared in this scope
+   97 |         hr = ID2D1RenderTarget_CreateBitmap(rt, D2D1::SizeU(w, h), data, pitch, &bp, &bmp);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:105:25: error: ‘ID2D1Bitmap_GetSize’ was not declared in this scope
+  105 |         D2D1_SIZE_U s = ID2D1Bitmap_GetSize(bmp);
+      |                         ^~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:106:25: error: ‘ID2D1Bitmap_GetPixelSize’ was not declared in this scope
+  106 |         D2D1_SIZE_U p = ID2D1Bitmap_GetPixelSize(bmp);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+bitmaptest.cpp:108:9: error: ‘ID2D1Bitmap_Release’ was not declared in this scope; did you mean ‘ID2D1BitmapBrush’?
+  108 |         ID2D1Bitmap_Release(bmp); bmp = NULL;
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         ID2D1BitmapBrush
+bitmaptest.cpp:122:5: error: ‘ID2D1RenderTarget_Release’ was not declared in this scope; did you mean ‘ID2D1RenderTarget’?
+  122 |     ID2D1RenderTarget_Release(rt);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |     ID2D1RenderTarget
+bitmaptest.cpp:123:5: error: ‘IWICBitmap_Release’ was not declared in this scope; did you mean ‘IWICBitmapScaler’?
+  123 |     IWICBitmap_Release(wicbmp);
+      |     ^~~~~~~~~~~~~~~~~~
+      |     IWICBitmapScaler
+bitmaptest.cpp:124:5: error: ‘IWICImagingFactory_Release’ was not declared in this scope; did you mean ‘IWICImagingFactory2’?
+  124 |     IWICImagingFactory_Release(wic);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     IWICImagingFactory2
+bitmaptest.cpp:125:5: error: ‘ID2D1Factory_Release’ was not declared in this scope
+  125 |     ID2D1Factory_Release(factory);
+      |     ^~~~~~~~~~~~~~~~~~~~
+compile rc=1
+COMPILE-FAIL

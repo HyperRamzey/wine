@@ -1,0 +1,135 @@
+--- a/dlls/d2d1/bitmap.c
++++ b/dlls/d2d1/bitmap.c
+@@ -449,13 +449,20 @@
+     }
+ }
+ 
++static void d2d_bitmap_downscale(const BYTE *src, UINT32 src_width, UINT32 src_height,
++        UINT32 src_pitch, BYTE *dst, UINT32 dst_width, UINT32 dst_height, UINT32 dst_pitch);
++
+ HRESULT d2d_bitmap_create(struct d2d_device_context *context, D2D1_SIZE_U size, const void *src_data,
+         UINT32 pitch, const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap)
+ {
+     D3D11_SUBRESOURCE_DATA resource_data;
+     D2D1_BITMAP_PROPERTIES1 bitmap_desc;
++    D2D1_SIZE_U texture_size = size;
+     D3D11_TEXTURE2D_DESC texture_desc;
+     ID3D11Texture2D *texture;
++    void *scaled_data = NULL;
++    UINT32 scaled_pitch = pitch;
++    float scale = 1.0f;
+     HRESULT hr;
+ 
+     if (!format_supported(&desc->pixelFormat))
+@@ -480,8 +487,27 @@
+     if (!check_bitmap_options(desc->bitmapOptions))
+         return E_INVALIDARG;
+ 
+-    texture_desc.Width = size.width;
+-    texture_desc.Height = size.height;
++    if (src_data && (size.width > D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION
++            || size.height > D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION)
++            && (desc->pixelFormat.format == DXGI_FORMAT_B8G8R8A8_UNORM
++                || desc->pixelFormat.format == DXGI_FORMAT_R8G8B8A8_UNORM))
++    {
++        scale = (float)D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION / max(size.width, size.height);
++        texture_size.width = max(1, (UINT32)(size.width * scale));
++        texture_size.height = max(1, (UINT32)(size.height * scale));
++        scaled_pitch = ((4 * texture_size.width) + 15) & ~15;
++        if (!(scaled_data = calloc(texture_size.height, scaled_pitch)))
++            return E_OUTOFMEMORY;
++        d2d_bitmap_downscale(src_data, size.width, size.height, pitch,
++                scaled_data, texture_size.width, texture_size.height, scaled_pitch);
++        src_data = scaled_data;
++        pitch = scaled_pitch;
++        WARN("Bitmap %ux%u exceeds the maximum texture size, downscaling to %ux%u.\n",
++                size.width, size.height, texture_size.width, texture_size.height);
++    }
++
++    texture_desc.Width = texture_size.width;
++    texture_desc.Height = texture_size.height;
+     if (!texture_desc.Width || !texture_desc.Height)
+         texture_desc.Width = texture_desc.Height = 1;
+     texture_desc.MipLevels = 1;
+@@ -516,10 +542,13 @@
+ 
+     if ((*bitmap = calloc(1, sizeof(**bitmap))))
+     {
+-        d2d_bitmap_init(*bitmap, context, (ID3D11Resource *)texture, size, desc);
++        d2d_bitmap_init(*bitmap, context, (ID3D11Resource *)texture, texture_size, desc);
++        if (scale < 1.0f)
++            (*bitmap)->pixel_size = size;
+         TRACE("Created bitmap %p.\n", *bitmap);
+     }
+     ID3D11Texture2D_Release(texture);
++    free(scaled_data);
+ 
+     return *bitmap ? S_OK : E_OUTOFMEMORY;
+ }
+@@ -685,6 +714,66 @@
+     return E_INVALIDARG;
+ }
+ 
++/* Direct2D allows bitmaps larger than the maximum D3D11 texture size and
++ * expects the driver to tile them. Wine creates a single texture, so large
++ * filmstrips used by some VSTGUI plugins fail to create. Downscale the pixels
++ * to fit while keeping the original logical size, so the application keeps
++ * using the original coordinates. */
++static void d2d_bitmap_downscale(const BYTE *src, UINT32 src_width, UINT32 src_height,
++        UINT32 src_pitch, BYTE *dst, UINT32 dst_width, UINT32 dst_height, UINT32 dst_pitch)
++{
++    UINT32 x, y;
++    unsigned int i;
++
++    for (y = 0; y < dst_height; ++y)
++    {
++        float sy = (y + 0.5f) * src_height / dst_height - 0.5f;
++        int y0 = (int)floorf(sy);
++        int y1;
++        float fy;
++
++        if (y0 < 0)
++            y0 = 0;
++        if (y0 > (int)src_height - 1)
++            y0 = src_height - 1;
++        y1 = y0 + 1 < (int)src_height ? y0 + 1 : (int)src_height - 1;
++        fy = sy - y0;
++        if (fy < 0.0f)
++            fy = 0.0f;
++
++        for (x = 0; x < dst_width; ++x)
++        {
++            float sx = (x + 0.5f) * src_width / dst_width - 0.5f;
++            int x0 = (int)floorf(sx);
++            int x1;
++            float fx;
++            const BYTE *p00, *p01, *p10, *p11;
++            BYTE *out = dst + y * dst_pitch + x * 4;
++
++            if (x0 < 0)
++                x0 = 0;
++            if (x0 > (int)src_width - 1)
++                x0 = src_width - 1;
++            x1 = x0 + 1 < (int)src_width ? x0 + 1 : (int)src_width - 1;
++            fx = sx - x0;
++            if (fx < 0.0f)
++                fx = 0.0f;
++
++            p00 = src + y0 * src_pitch + x0 * 4;
++            p01 = src + y0 * src_pitch + x1 * 4;
++            p10 = src + y1 * src_pitch + x0 * 4;
++            p11 = src + y1 * src_pitch + x1 * 4;
++
++            for (i = 0; i < 4; ++i)
++            {
++                float top = p00[i] * (1.0f - fx) + p01[i] * fx;
++                float bottom = p10[i] * (1.0f - fx) + p11[i] * fx;
++                out[i] = (BYTE)(top * (1.0f - fy) + bottom * fy + 0.5f);
++            }
++        }
++    }
++}
++
+ HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,
+         const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap)
+ {

@@ -1,0 +1,42 @@
+=== clean tools objects 2026-11-24T03:00:10+03:00 ===
+tools/wrc/po.o
+tools/wrc/genres.o
+tools/wrc/wpp.o
+=== make tools 2026-11-24T03:00:11+03:00 ===
+gcc -m64 -c -o tools/makedep.o /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/tools/makedep.c -Itools \
+  -I/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/tools -Iinclude \
+  -I/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/include -D__WINESRC__ -DWINE_UNIX_LIB -Wall \
+  -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -gdwarf-4 -g -O2
+gcc -m64 -o tools/makedep tools/makedep.o 
+config.status: executing Makefile commands
+make: Nothing to be done for 'tools'.
+tools rc=0
+tools/widl/widl: cannot open `tools/widl/widl' (No such file or directory)
+=== make dlls/d2d1 2026-11-24T03:03:45+03:00 ===
+tools/winebuild/winebuild -w --staticlib -o libs/uuid/i386-windows/libuuid.a -b i686-w64-mingw32 libs/uuid/i386-windows/d2d.o \
+  libs/uuid/i386-windows/uuid.o
+tools/winegcc/winegcc -o dlls/d2d1/i386-windows/d2d1.dll --wine-objdir . -b i686-w64-mingw32 -Wl,--wine-builtin -shared \
+  /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/dlls/d2d1/d2d1.spec \
+  dlls/d2d1/i386-windows/bitmap.o dlls/d2d1/i386-windows/bitmap_render_target.o \
+  dlls/d2d1/i386-windows/brush.o dlls/d2d1/i386-windows/color_context.o \
+  dlls/d2d1/i386-windows/command_list.o dlls/d2d1/i386-windows/dc_render_target.o \
+  dlls/d2d1/i386-windows/device.o dlls/d2d1/i386-windows/effect.o dlls/d2d1/i386-windows/factory.o \
+  dlls/d2d1/i386-windows/geometry.o dlls/d2d1/i386-windows/hwnd_render_target.o \
+  dlls/d2d1/i386-windows/layer.o dlls/d2d1/i386-windows/mesh.o dlls/d2d1/i386-windows/state_block.o \
+  dlls/d2d1/i386-windows/stroke.o dlls/d2d1/i386-windows/wic_render_target.o dlls/d2d1/version.res \
+  dlls/d3d10_1/i386-windows/libd3d10_1.a libs/dxguid/i386-windows/libdxguid.a \
+  libs/uuid/i386-windows/libuuid.a dlls/gdi32/i386-windows/libgdi32.a \
+  dlls/user32/i386-windows/libuser32.a dlls/advapi32/i386-windows/libadvapi32.a \
+  dlls/d3dcompiler_47/i386-windows/libd3dcompiler.a dlls/dwrite/i386-windows/libdwrite.delay.a \
+  dlls/xmllite/i386-windows/libxmllite.delay.a dlls/ole32/i386-windows/libole32.delay.a \
+  dlls/winecrt0/i386-windows/libwinecrt0.a dlls/ucrtbase/i386-windows/libucrtbase.a \
+  dlls/kernel32/i386-windows/libkernel32.a dlls/ntdll/i386-windows/libntdll.a -Wl,--disable-stdcall-fixup
+make[1]: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild'
+make: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1'
+d2d1 rc=0
+-rwxr-xr-x 1 sanjxz sanjxz 6998859 Nov 24 03:04 dlls/d2d1/i386-windows/d2d1.dll
+-rwxr-xr-x 1 sanjxz sanjxz 8201594 Nov 24 03:04 dlls/d2d1/x86_64-windows/d2d1.dll
+N1WIDL2_DONE

@@ -1,0 +1,98 @@
+{
+  "url": "https://api.github.com/gists/a16294ef910f42e022fbe9b4871d8d1d",
+  "forks_url": "https://api.github.com/gists/a16294ef910f42e022fbe9b4871d8d1d/forks",
+  "commits_url": "https://api.github.com/gists/a16294ef910f42e022fbe9b4871d8d1d/commits",
+  "id": "a16294ef910f42e022fbe9b4871d8d1d",
+  "node_id": "G_kwDODPmkXtoAIGExNjI5NGVmOTEwZjQyZTAyMmZiZTliNDg3MWQ4ZDFk",
+  "git_pull_url": "https://gist.github.com/a16294ef910f42e022fbe9b4871d8d1d.git",
+  "git_push_url": "https://gist.github.com/a16294ef910f42e022fbe9b4871d8d1d.git",
+  "html_url": "https://gist.github.com/ptfarina/a16294ef910f42e022fbe9b4871d8d1d",
+  "files": {
+    "README.md": {
+      "filename": "README.md",
+      "type": "text/markdown",
+      "language": "Markdown",
+      "raw_url": "https://gist.githubusercontent.com/ptfarina/a16294ef910f42e022fbe9b4871d8d1d/raw/2a5a3ec2948b6f40a466d442ee73491b76cd71a2/README.md",
+      "size": 1177,
+      "truncated": false,
+      "content": "# Wine d2d1: downscale bitmaps larger than 16384\n\nWine 11.21's `d2d1` creates a single D3D11 texture for\n`ID2D1DeviceContext::CreateBitmapFromWicBitmap()`. The Plugin Alliance\nVSTGUI plugins create 2x filmstrips such as `226x22826`, `418x18200` and\n`144x18228`. The height exceeds the D3D11 maximum of 16384, so the call\nfails with `E_INVALIDARG` and the knobs/meters/LEDs are not drawn.\n\nThis patch downscales oversized bitmaps to fit while keeping\n`ID2D1Bitmap::GetSize()` at the original size, so the application's layout\nand coordinates are unchanged. The controls draw at slightly lower\nresolution.\n\nTested with Wine 11.21 on Linux with:\n\n- THE OVEN: `226x22826` -> `162x16384`, 7 bitmaps, 0 failures\n- Shadow Hills Mastering Compressor: `418x18200` -> `376x16384`, 2 bitmaps, 0 failures\n- Shadow Hills Class A: `400x16800` -> `390x16384`, 2 bitmaps, 0 failures\n- elysia alpha mix: `144x18228` -> `129x16384`, 1 bitmap, 0 failures\n\nThis is a workaround, not a tiled-bitmap implementation. The proper fix\nwould be to tile large bitmaps like Windows does.\n\nApply with:\n\n    git apply wine-d2d1-large-bitmap.patch\n\nor build the patched `d2d1.dll` from the Wine 11.21 source.\n",
+      "encoding": "utf-8"
+    },
+    "wine-d2d1-large-bitmap.patch": {
+      "filename": "wine-d2d1-large-bitmap.patch",
+      "type": "text/plain",
+      "language": "Diff",
+      "raw_url": "https://gist.githubusercontent.com/ptfarina/a16294ef910f42e022fbe9b4871d8d1d/raw/0de9756be34c67811ff6b2a765cf79da643517b1/wine-d2d1-large-bitmap.patch",
+      "size": 5175,
+      "truncated": false,
+      "content": "--- a/dlls/d2d1/bitmap.c\n+++ b/dlls/d2d1/bitmap.c\n@@ -449,13 +449,20 @@\n     }\n }\n \n+static void d2d_bitmap_downscale(const BYTE *src, UINT32 src_width, UINT32 src_height,\n+        UINT32 src_pitch, BYTE *dst, UINT32 dst_width, UINT32 dst_height, UINT32 dst_pitch);\n+\n HRESULT d2d_bitmap_create(struct d2d_device_context *context, D2D1_SIZE_U size, const void *src_data,\n         UINT32 pitch, const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap)\n {\n     D3D11_SUBRESOURCE_DATA resource_data;\n     D2D1_BITMAP_PROPERTIES1 bitmap_desc;\n+    D2D1_SIZE_U texture_size = size;\n     D3D11_TEXTURE2D_DESC texture_desc;\n     ID3D11Texture2D *texture;\n+    void *scaled_data = NULL;\n+    UINT32 scaled_pitch = pitch;\n+    float scale = 1.0f;\n     HRESULT hr;\n \n     if (!format_supported(&desc->pixelFormat))\n@@ -480,8 +487,27 @@\n     if (!check_bitmap_options(desc->bitmapOptions))\n         return E_INVALIDARG;\n \n-    texture_desc.Width = size.width;\n-    texture_desc.Height = size.height;\n+    if (src_data && (size.width > D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION\n+            || size.height > D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION)\n+            && (desc->pixelFormat.format == DXGI_FORMAT_B8G8R8A8_UNORM\n+                || desc->pixelFormat.format == DXGI_FORMAT_R8G8B8A8_UNORM))\n+    {\n+        scale = (float)D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION / max(size.width, size.height);\n+        texture_size.width = max(1, (UINT32)(size.width * scale));\n+        texture_size.height = max(1, (UINT32)(size.height * scale));\n+        scaled_pitch = ((4 * texture_size.width) + 15) & ~15;\n+        if (!(scaled_data = calloc(texture_size.height, scaled_pitch)))\n+            return E_OUTOFMEMORY;\n+        d2d_bitmap_downscale(src_data, size.width, size.height, pitch,\n+                scaled_data, texture_size.width, texture_size.height, scaled_pitch);\n+        src_data = scaled_data;\n+        pitch = scaled_pitch;\n+        WARN(\"Bitmap %ux%u exceeds the maximum texture size, downscaling to %ux%u.\\n\",\n+                size.width, size.height, texture_size.width, texture_size.height);\n+    }\n+\n+    texture_desc.Width = texture_size.width;\n+    texture_desc.Height = texture_size.height;\n     if (!texture_desc.Width || !texture_desc.Height)\n         texture_desc.Width = texture_desc.Height = 1;\n     texture_desc.MipLevels = 1;\n@@ -516,10 +542,13 @@\n \n     if ((*bitmap = calloc(1, sizeof(**bitmap))))\n     {\n-        d2d_bitmap_init(*bitmap, context, (ID3D11Resource *)texture, size, desc);\n+        d2d_bitmap_init(*bitmap, context, (ID3D11Resource *)texture, texture_size, desc);\n+        if (scale < 1.0f)\n+            (*bitmap)->pixel_size = size;\n         TRACE(\"Created bitmap %p.\\n\", *bitmap);\n     }\n     ID3D11Texture2D_Release(texture);\n+    free(scaled_data);\n \n     return *bitmap ? S_OK : E_OUTOFMEMORY;\n }\n@@ -685,6 +714,66 @@\n     return E_INVALIDARG;\n }\n \n+/* Direct2D allows bitmaps larger than the maximum D3D11 texture size and\n+ * expects the driver to tile them. Wine creates a single texture, so large\n+ * filmstrips used by some VSTGUI plugins fail to create. Downscale the pixels\n+ * to fit while keeping the original logical size, so the application keeps\n+ * using the original coordinates. */\n+static void d2d_bitmap_downscale(const BYTE *src, UINT32 src_width, UINT32 src_height,\n+        UINT32 src_pitch, BYTE *dst, UINT32 dst_width, UINT32 dst_height, UINT32 dst_pitch)\n+{\n+    UINT32 x, y;\n+    unsigned int i;\n+\n+    for (y = 0; y < dst_height; ++y)\n+    {\n+        float sy = (y + 0.5f) * src_height / dst_height - 0.5f;\n+        int y0 = (int)floorf(sy);\n+        int y1;\n+        float fy;\n+\n+        if (y0 < 0)\n+            y0 = 0;\n+        if (y0 > (int)src_height - 1)\n+            y0 = src_height - 1;\n+        y1 = y0 + 1 < (int)src_height ? y0 + 1 : (int)src_height - 1;\n+        fy = sy - y0;\n+        if (fy < 0.0f)\n+            fy = 0.0f;\n+\n+        for (x = 0; x < dst_width; ++x)\n+        {\n+            float sx = (x + 0.5f) * src_width / dst_width - 0.5f;\n+            int x0 = (int)floorf(sx);\n+            int x1;\n+            float fx;\n+            const BYTE *p00, *p01, *p10, *p11;\n+            BYTE *out = dst + y * dst_pitch + x * 4;\n+\n+            if (x0 < 0)\n+                x0 = 0;\n+            if (x0 > (int)src_width - 1)\n+                x0 = src_width - 1;\n+            x1 = x0 + 1 < (int)src_width ? x0 + 1 : (int)src_width - 1;\n+            fx = sx - x0;\n+            if (fx < 0.0f)\n+                fx = 0.0f;\n+\n+            p00 = src + y0 * src_pitch + x0 * 4;\n+            p01 = src + y0 * src_pitch + x1 * 4;\n+            p10 = src + y1 * src_pitch + x0 * 4;\n+            p11 = src + y1 * src_pitch + x1 * 4;\n+\n+            for (i = 0; i < 4; ++i)\n+            {\n+                float top = p00[i] * (1.0f - fx) + p01[i] * fx;\n+                float bottom = p10[i] * (1.0f - fx) + p11[i] * fx;\n+                out[i] = (BYTE)(top * (1.0f - fy) + bottom * fy + 0.5f);\n+            }\n+        }\n+    }\n+}\n+\n HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,\n         const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap)\n {\n",
+      "encoding": "utf-8"
+    }
+  },
+  "public": true,
+  "created_at": "2026-11-02T04:35:04Z",
+  "updated_at": "2026-11-02T04:35:05Z",
+  "description": "Wine 11.21 d2d1 workaround: downscale bitmaps larger than 16384 (Plugin Alliance VSTGUI)",
+  "comments": 0,
+  "user": null,
+  "comments_enabled": true,
+  "comments_url": "https://api.github.com/gists/a16294ef910f42e022fbe9b4871d8d1d/comments",
+  "owner": {
+    "login": "ptfarina",
+    "id": 217687134,
+    "node_id": "U_kgDODPmkXg",
+    "avatar_url": "https://avatars.githubusercontent.com/u/217687134?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/ptfarina",
+    "html_url": "https://github.com/ptfarina",
+    "followers_url": "https://api.github.com/users/ptfarina/followers",
+    "following_url": "https://api.github.com/users/ptfarina/following{/other_user}",
+    "gists_url": "https://api.github.com/users/ptfarina/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/ptfarina/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/ptfarina/subscriptions",
+    "organizations_url": "https://api.github.com/users/ptfarina/orgs",
+    "repos_url": "https://api.github.com/users/ptfarina/repos",
+    "events_url": "https://api.github.com/users/ptfarina/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/ptfarina/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "forks": [
+
+  ],
+  "history": [
+    {
+      "user": {
+        "login": "ptfarina",
+        "id": 217687134,
+        "node_id": "U_kgDODPmkXg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/217687134?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ptfarina",
+        "html_url": "https://github.com/ptfarina",
+        "followers_url": "https://api.github.com/users/ptfarina/followers",
+        "following_url": "https://api.github.com/users/ptfarina/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ptfarina/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ptfarina/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ptfarina/subscriptions",
+        "organizations_url": "https://api.github.com/users/ptfarina/orgs",
+        "repos_url": "https://api.github.com/users/ptfarina/repos",
+        "events_url": "https://api.github.com/users/ptfarina/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ptfarina/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "version": "ddd99231fdcd61b871158f5005d006210a54e8b1",
+      "committed_at": "2026-11-02T04:35:04Z",
+      "change_status": {
+        "total": 163,
+        "additions": 163,
+        "deletions": 0
+      },
+      "url": "https://api.github.com/gists/a16294ef910f42e022fbe9b4871d8d1d/ddd99231fdcd61b871158f5005d006210a54e8b1"
+    }
+  ],
+  "truncated": false
+}

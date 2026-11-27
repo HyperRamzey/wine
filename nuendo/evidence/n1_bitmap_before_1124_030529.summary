@@ -1,0 +1,21 @@
+phase=before start=2026-11-24T03:05:29+03:00
+=== compile (mingw) ===
+compile rc=0
+=== wineboot (throwaway prefix) ===
+wineboot rc=0
+=== run bitmaptest ===
+wine rc=0
+--- stdout ---
+control 1024x64: size=1024.000000x64.000000 pixel=1024x64
+oversized 20000x64: hr=0x00000000
+oversized: pixel=20000x64
+RESULT: OVERSIZED-USABLE, logical size kept
+--- warn/err lines from log ---
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+--- patch WARN present? ---
+0
+verdict rc=0

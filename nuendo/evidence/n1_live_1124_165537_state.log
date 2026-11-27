@@ -1,0 +1,9 @@
+16:55:37 crashdumps: nothing pending
+16:55:37 nuendo launched (wine pid 58865); log /mnt/aosp/Projects/wine-nuendo/evidence/n1_live_1124_165537_wine.log; engine left running
+16:55:37 gpu at launch: 386 MiB, 11446 MiB
+16:55:37 nuendo process alive at t+0
+16:55:57 gpu t+20s-paint: 387 MiB, 11445 MiB
+16:56:17 gpu t+40s-paint: 395 MiB, 11438 MiB
+16:56:37 gpu t+60s-paint: 387 MiB, 11445 MiB
+16:56:57 gpu t+80s-paint: 387 MiB, 11445 MiB
+16:57:17 gpu t+100s-paint: 388 MiB, 11444 MiB

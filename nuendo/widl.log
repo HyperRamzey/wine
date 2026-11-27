@@ -1,0 +1,16 @@
+=== make tools 2026-11-24T02:44:33+03:00 ===
+make: Nothing to be done for 'tools'.
+tools rc=0
+=== make dlls/d2d1 2026-11-24T02:44:42+03:00 ===
+  /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/dlls/ntdll/ntdll.spec
+/usr/bin/ld: i386 architecture of input file `tools/widl/hash.o' is incompatible with i386:x86-64 output
+collect2: error: ld returned 1 exit status
+make[1]: *** [Makefile:560350: tools/widl/widl] Error 1
+make[1]: *** Waiting for unfinished jobs....
+make[1]: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild'
+make: *** [Makefile:16: all] Error 2
+make: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1'
+d2d1 rc=2
+ls: cannot access 'dlls/d2d1/x86_64-windows/d2d1.dll': No such file or directory
+-rwxr-xr-x 1 sanjxz sanjxz 6998859 Nov 24 02:35 dlls/d2d1/i386-windows/d2d1.dll
+N1WIDL_DONE

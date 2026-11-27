@@ -1,0 +1,15 @@
+phase=before start=2026-11-24T02:41:14+03:00
+=== compile (mingw) ===
+bitmaptest.cpp: In function ‘int main()’:
+bitmaptest.cpp:74:8: error: ‘D2D1_BITMAP_PROPERTIES’ {aka ‘struct D2D1_BITMAP_PROPERTIES’} has no member named ‘bitmapUsage’
+   74 |     bp.bitmapUsage = (D2D1_USAGE)0; /* D2D1_USAGE_DONT_CARE */
+      |        ^~~~~~~~~~~
+bitmaptest.cpp:74:23: error: ‘D2D1_USAGE’ was not declared in this scope; did you mean ‘D3D10_USAGE’?
+   74 |     bp.bitmapUsage = (D2D1_USAGE)0; /* D2D1_USAGE_DONT_CARE */
+      |                       ^~~~~~~~~~
+      |                       D3D10_USAGE
+bitmaptest.cpp:85:37: error: conversion from ‘D2D1_SIZE_F’ {aka ‘D2D_SIZE_F’} to non-scalar type ‘D2D1_SIZE_U’ {aka ‘D2D_SIZE_U’} requested
+   85 |         D2D1_SIZE_U s = bmp->GetSize();
+      |                         ~~~~~~~~~~~~^~
+compile rc=1
+COMPILE-FAIL

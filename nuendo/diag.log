@@ -1,0 +1,16 @@
+=== build 2026-11-24T03:23:52+03:00 ===
+  dlls/ucrtbase/x86_64-windows/libucrtbase.a dlls/kernel32/x86_64-windows/libkernel32.a \
+  dlls/ntdll/x86_64-windows/libntdll.a 
+make[1]: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild'
+make: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1'
+build rc=0
+=== install 2026-11-24T03:23:57+03:00 ===
+=== run 2026-11-24T03:23:58+03:00 ===
+wine rc=0
+control 1024x64: size=1024.000000x64.000000 pixel=1024x64
+oversized 20000x64: hr=0x00000000
+oversized: pixel=20000x64
+RESULT: OVERSIZED-USABLE, logical size kept
+--- DIAG lines ---
+0
+N1DIAG_DONE

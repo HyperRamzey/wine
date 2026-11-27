@@ -1,0 +1,65 @@
+00b4:fixme:wineusb:query_id Unhandled ID query type 0x5.
+0024:trace:d2d:D2D1CreateFactory factory_type 0, iid {06152247-6f50-465a-9245-118bfd3b6007}, factory_options 0000000000000000, factory 00007FFFFE2FFE68.
+0024:trace:d2d:D2D1CreateFactory Created factory 00007FFFFEE208F0.
+0024:trace:d2d:d2d_factory_QueryInterface iface 00007FFFFEE208F0, iid {06152247-6f50-465a-9245-118bfd3b6007}, out 00007FFFFE2FFE68.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 2.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 1.
+0024:trace:d2d:d2d_factory_CreateWicBitmapRenderTarget iface 00007FFFFEE208F0, target 00007FFFFE8F1FC8, desc 00007FFFFE2FFE20, render_target 00007FFFFE2FFE50.
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+pci id for fd 41: 10de:2f04, driver (null)
+pci id for fd 42: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+pci id for fd 41: 10de:2f04, driver (null)
+pci id for fd 42: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 40: 10de:2f04, driver (null)
+0024:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0024:fixme:dxgi:DXGID3D10CreateDevice Ignoring flags 0x20.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 2.
+0024:trace:d2d:d2d_factory_create_device Create device 00007FFFFEE20A00.
+0024:trace:d2d:d2d_device_QueryInterface iface 00007FFFFEE20A00, iid {47dd575d-ac05-4cdd-8049-9b02cd16f44c}, out 00007FFFFE2FFCB8.
+0024:trace:d2d:d2d_device_AddRef 00007FFFFEE20A00 increasing refcount to 2.
+0024:trace:d2d:d2d_device_Release 00007FFFFEE20A00 decreasing refcount to 1.
+0024:warn:d2d:d2d_d3d_create_render_target Ignoring feature level 0x41.
+0024:trace:d2d:d2d_device_GetFactory iface 00007FFFFEE20A00, factory 00007FFFFEE20B78.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 3.
+0024:trace:d2d:d2d_device_AddRef 00007FFFFEE20A00 increasing refcount to 2.
+0024:fixme:dwrite:dwritefactory_CreateMonitorRenderingParams (0000000000000001): monitor setting ignored
+0024:trace:d2d:d2d_device_context_SetDpi iface 00007FFFFEE20B40, dpi_x 9.60000000e+01, dpi_y 9.60000000e+01.
+0024:trace:d2d:d2d_device_context_CreateBitmapFromDxgiSurface iface 00007FFFFEE20B40, surface 00007FFFFE920ED0, desc 00007FFFFE2FFBD0, bitmap 00007FFFFE2FFBC8.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 4.
+0024:trace:d2d:d2d_bitmap_create_shared Created bitmap 00007FFFFEE213F0.
+0024:trace:d2d:d2d_device_context_SetTarget iface 00007FFFFEE20B40, target 00007FFFFEE213F0.
+0024:trace:d2d:d2d_bitmap_QueryInterface iface 00007FFFFEE213F0, iid {a2296057-ea42-4099-983b-539fb6505426}, out 00007FFFFE2FFA58.
+0024:trace:d2d:d2d_bitmap_AddRef 00007FFFFEE213F0 increasing refcount to 2.
+0024:trace:d2d:d2d_bitmap_Release 00007FFFFEE213F0 decreasing refcount to 1.
+0024:trace:d2d:d2d_d3d_create_render_target Created render target 00007FFFFEE20B40.
+0024:trace:d2d:d2d_device_Release 00007FFFFEE20A00 decreasing refcount to 1.
+0024:trace:d2d:d2d_device_context_inner_QueryInterface iface 00007FFFFEE20B58, iid {2cd90694-12e2-11dc-9fed-001143a055f9}, out 00007FFFFEE209C8.
+0024:trace:d2d:d2d_device_context_AddRef iface 00007FFFFEE20B40.
+0024:trace:d2d:d2d_wic_render_target_AddRef 00007FFFFEE209B0 increasing refcount to 1.
+0024:trace:d2d:d2d_factory_CreateWicBitmapRenderTarget Created render target 00007FFFFEE209B0.
+0024:trace:d2d:d2d_device_context_CreateBitmap iface 00007FFFFEE20B40, size {1024, 64}, src_data 00007FC92E700050, pitch 4096, desc 00007FFFFE2FFE10, bitmap 00007FFFFE2FFE48.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 5.
+0024:trace:d2d:d2d_bitmap_create Created bitmap 00007FFFFEE21470.
+0024:trace:d2d:d2d_bitmap_GetSize iface 00007FFFFEE21470, size 00007FFFFE2FFE08.
+0024:trace:d2d:d2d_bitmap_GetPixelSize iface 00007FFFFEE21470, pixel_size 00007FFFFE2FFE08.
+0024:trace:d2d:d2d_bitmap_Release 00007FFFFEE21470 decreasing refcount to 0.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 4.
+0024:trace:d2d:d2d_device_context_CreateBitmap iface 00007FFFFEE20B40, size {20000, 64}, src_data 00007FC92F900040, pitch 80000, desc 00007FFFFE2FFE10, bitmap 00007FFFFE2FFE48.
+0024:warn:d2d:d2d_bitmap_create Bitmap 20000x64 exceeds the maximum texture size, downscaling to 16384x52.
+0024:trace:d2d:d2d_factory_AddRef 00007FFFFEE208F0 increasing refcount to 5.
+0024:trace:d2d:d2d_bitmap_create Created bitmap 00007FFFFEE21470.
+0024:trace:d2d:d2d_bitmap_GetPixelSize iface 00007FFFFEE21470, pixel_size 00007FFFFE2FFE08.
+0024:trace:d2d:d2d_bitmap_Release 00007FFFFEE21470 decreasing refcount to 0.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 4.
+0024:trace:d2d:d2d_device_context_Release iface 00007FFFFEE20B40.
+0024:trace:d2d:d2d_wic_render_target_Release 00007FFFFEE209B0 decreasing refcount to 0.
+0024:trace:d2d:d2d_device_context_inner_Release 00007FFFFEE20B58 decreasing refcount to 0.
+0024:trace:d2d:d2d_bitmap_Release 00007FFFFEE213F0 decreasing refcount to 0.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 3.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 2.
+0024:trace:d2d:d2d_device_Release 00007FFFFEE20A00 decreasing refcount to 0.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 1.
+0024:trace:d2d:d2d_factory_Release 00007FFFFEE208F0 decreasing refcount to 0.

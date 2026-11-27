@@ -1,0 +1,29 @@
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:           56128       47452        1207        1883       12812        8676
+Swap:          16383        7569        8814
+=== wipe prefix 2026-11-24T03:00:11+03:00 ===
+=== wineboot -u cold 2026-11-24T03:00:32+03:00 ===
+004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+0054:err:ole:start_rpcss Failed to open RpcSs service
+009c:fixme:file:NtLockFile I/O completion on lock not implemented yet
+009c:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00a4:fixme:file:NtLockFile I/O completion on lock not implemented yet
+00a4:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00a4:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 5)
+00a4:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 5)
+009c:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+009c:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0134:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0134:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0134:fixme:wineusb:query_id Unhandled ID query type 0x5.
+wineboot rc=0
+/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/prefix-test/drive_c/windows/system32/kernel32.dll
+N1WARM_DONE

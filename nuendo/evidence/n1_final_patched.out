@@ -1,0 +1,4 @@
+control 1024x64: size=1024.000000x64.000000 pixel=1024x64
+oversized 20000x64: hr=0x00000000
+oversized: pixel=20000x64
+RESULT: OVERSIZED-USABLE, logical size kept

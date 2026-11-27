@@ -1,0 +1,958 @@
+[New LWP 110005 (id 2)]
+[New LWP 110004 (id 3)]
+[New LWP 110003 (id 4)]
+[New LWP 109909 (id 5)]
+[New LWP 108782 (id 6)]
+[New LWP 108778 (id 7)]
+[New LWP 108775 (id 8)]
+[New LWP 108751 (id 9)]
+[New LWP 108733 (id 10)]
+[New LWP 108732 (id 11)]
+[New LWP 108720 (id 12)]
+[New LWP 108717 (id 13)]
+[New LWP 108716 (id 14)]
+[New LWP 108715 (id 15)]
+[New LWP 108714 (id 16)]
+[New LWP 108712 (id 17)]
+[New LWP 108711 (id 18)]
+[New LWP 108710 (id 19)]
+[New LWP 108709 (id 20)]
+[New LWP 108708 (id 21)]
+[New LWP 108707 (id 22)]
+[New LWP 108706 (id 23)]
+[New LWP 108512 (id 24)]
+[New LWP 108479 (id 25)]
+[New LWP 108476 (id 26)]
+[New LWP 108475 (id 27)]
+[New LWP 108474 (id 28)]
+[New LWP 108446 (id 29)]
+[New LWP 108445 (id 30)]
+[New LWP 108442 (id 31)]
+[New LWP 108441 (id 32)]
+[New LWP 108440 (id 33)]
+[New LWP 108439 (id 34)]
+[New LWP 108438 (id 35)]
+[New LWP 108437 (id 36)]
+[New LWP 108436 (id 37)]
+[New LWP 108434 (id 38)]
+[New LWP 108433 (id 39)]
+[New LWP 108432 (id 40)]
+[New LWP 108431 (id 41)]
+[New LWP 108430 (id 42)]
+[New LWP 108429 (id 43)]
+[New LWP 108428 (id 44)]
+[New LWP 108427 (id 45)]
+[New LWP 108426 (id 46)]
+[New LWP 108425 (id 47)]
+[New LWP 108424 (id 48)]
+[New LWP 108423 (id 49)]
+[New LWP 108422 (id 50)]
+[New LWP 108421 (id 51)]
+[New LWP 108420 (id 52)]
+[New LWP 108419 (id 53)]
+[New LWP 108418 (id 54)]
+[New LWP 108417 (id 55)]
+[New LWP 108416 (id 56)]
+[New LWP 108415 (id 57)]
+[New LWP 108414 (id 58)]
+[New LWP 108413 (id 59)]
+[New LWP 108412 (id 60)]
+[New LWP 108411 (id 61)]
+[New LWP 108410 (id 62)]
+[New LWP 108409 (id 63)]
+[New LWP 108408 (id 64)]
+[New LWP 108407 (id 65)]
+[New LWP 108406 (id 66)]
+[New LWP 108405 (id 67)]
+[New LWP 108404 (id 68)]
+[New LWP 108403 (id 69)]
+[New LWP 108402 (id 70)]
+[New LWP 108401 (id 71)]
+[New LWP 108400 (id 72)]
+[New LWP 108399 (id 73)]
+[New LWP 108398 (id 74)]
+[New LWP 108366 (id 75)]
+[New LWP 108365 (id 76)]
+[New LWP 108364 (id 77)]
+[New LWP 108363 (id 78)]
+[New LWP 108362 (id 79)]
+[New LWP 108361 (id 80)]
+[New LWP 108359 (id 81)]
+[New LWP 108358 (id 82)]
+[New LWP 108357 (id 83)]
+[New LWP 108356 (id 84)]
+[New LWP 108355 (id 85)]
+[New LWP 108354 (id 86)]
+[New LWP 108353 (id 87)]
+[New LWP 108352 (id 88)]
+[New LWP 108351 (id 89)]
+[New LWP 108350 (id 90)]
+[New LWP 108349 (id 91)]
+[New LWP 108348 (id 92)]
+[New LWP 108337 (id 93)]
+[New LWP 108336 (id 94)]
+[New LWP 108331 (id 95)]
+[New LWP 108319 (id 96)]
+[New LWP 108316 (id 97)]
+[New LWP 108309 (id 98)]
+[New LWP 108308 (id 99)]
+[New LWP 108305 (id 100)]
+[New LWP 108304 (id 101)]
+[New LWP 108303 (id 102)]
+[New LWP 108302 (id 103)]
+[New LWP 108301 (id 104)]
+[New LWP 108300 (id 105)]
+[New LWP 108299 (id 106)]
+[New LWP 108298 (id 107)]
+[New LWP 108297 (id 108)]
+[New LWP 108296 (id 109)]
+[New LWP 108295 (id 110)]
+[New LWP 108294 (id 111)]
+[New LWP 108293 (id 112)]
+[New LWP 108292 (id 113)]
+[New LWP 108291 (id 114)]
+[New LWP 108290 (id 115)]
+[New LWP 108289 (id 116)]
+[New LWP 108244 (id 117)]
+[New LWP 108243 (id 118)]
+[New LWP 108240 (id 119)]
+[New LWP 108213 (id 120)]
+[New LWP 108209 (id 121)]
+[New LWP 108208 (id 122)]
+[New LWP 108199 (id 123)]
+[Switching to thread 1 (LWP 108121)]
+0x00006fffebef0ec0 in ?? ()
+
+Thread 123 (LWP 108199 "wined3d_cs"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 122 (LWP 108208 "wine_rpcrt4_ser"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x00007ffffe66e0c0 in ?? ()
+#3  0x00007ffffe66e080 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 121 (LWP 108209 "wined3d_cs"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 120 (LWP 108213 "wined3d_cs"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 119 (LWP 108240 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f015af in ?? ()
+#2  0x00007ffffeb6f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 118 (LWP 108243 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x00007ffffec6f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 117 (LWP 108244 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000555500000010 in ?? ()
+#2  0x00007ffffed6e0e0 in ?? ()
+#3  0x00007ffffed6e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x000055558dec3b71 in ?? ()
+#6  0x0000000000000000 in ?? ()
+
+Thread 116 (LWP 108289 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 115 (LWP 108290 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 114 (LWP 108291 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 113 (LWP 108292 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 112 (LWP 108293 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 111 (LWP 108294 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 110 (LWP 108295 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 109 (LWP 108296 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 108 (LWP 108297 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 107 (LWP 108298 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 106 (LWP 108299 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 105 (LWP 108300 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 104 (LWP 108301 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 103 (LWP 108302 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 102 (LWP 108303 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 101 (LWP 108304 "com.steinberg.d"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 100 (LWP 108305 "com.steinberg.d"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x00000001000fe0c0 in ?? ()
+#3  0x00000001000fe080 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x00000001000fe0e0 in ?? ()
+#8  0x000000000c4bfb70 in ?? ()
+#9  0x0000000000000002 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 99 (LWP 108308 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x00000001001ff9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 98 (LWP 108309 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000555500000010 in ?? ()
+#2  0x00000001002fe0e0 in ?? ()
+#3  0x00000001002fe0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x000055558dec3b71 in ?? ()
+#6  0x0000000000000000 in ?? ()
+
+Thread 97 (LWP 108316 "WatchdogThread"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x00007ffffe86f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 96 (LWP 108319 "wined3d_cs"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 95 (LWP 108331 "wine_sechost_de"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000105ffe0e0 in ?? ()
+#3  0x0000000105ffe0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 94 (LWP 108336 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f015af in ?? ()
+#2  0x0000000106aaf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 93 (LWP 108337 "MessageEndpoint"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000106bae0e0 in ?? ()
+#3  0x0000000106bae0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 92 (LWP 108348 "mmdevapi_midi_n"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6e6c04a in ?? ()
+#2  0x0000000106caf9c8 in ?? ()
+#3  0x00000000ffffffff in ?? ()
+#4  0x0000000000000103 in ?? ()
+#5  0x0000000106caf6c0 in ?? ()
+#6  0x0000000000000020 in ?? ()
+#7  0x00007f9cf6e6ec30 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x000000010000000d in ?? ()
+#10 0x00007f9cbb83b384 in ?? ()
+#11 0x00007f9cbb83b384 in ?? ()
+#12 0x00007f9cf6e6ea00 in ?? ()
+#13 0x0000000106cae980 in ?? ()
+#14 0x0000000000000000 in ?? ()
+
+Thread 91 (LWP 108349 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f00cc2 in ?? ()
+#2  0x00007f9cbb7009c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 90 (LWP 108350 "audio_client_ma"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f00cc2 in ?? ()
+#2  0x0000000106daf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 89 (LWP 108351 "audio_client_ti"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x0000000106eaf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 88 (LWP 108352 "wine_dsound_mix"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000106fae0e0 in ?? ()
+#3  0x0000000106fae0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x0000000106fae100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 87 (LWP 108353 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x00000001073af9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 86 (LWP 108354 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010795e0e0 in ?? ()
+#3  0x000000010795e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 85 (LWP 108355 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000107a5e0e0 in ?? ()
+#3  0x0000000107a5e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 84 (LWP 108356 "wine_threadpool"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 83 (LWP 108357 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000107c5e0e0 in ?? ()
+#3  0x0000000107c5e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 82 (LWP 108358 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000107d5e0e0 in ?? ()
+#3  0x0000000107d5e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 81 (LWP 108359 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000107e5e0e0 in ?? ()
+#3  0x0000000107e5e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 80 (LWP 108361 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010864e0e0 in ?? ()
+#3  0x000000010864e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 79 (LWP 108362 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010874e0e0 in ?? ()
+#3  0x000000010874e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 78 (LWP 108363 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010884e0e0 in ?? ()
+#3  0x000000010884e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 77 (LWP 108364 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010894e0e0 in ?? ()
+#3  0x000000010894e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 76 (LWP 108365 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000108a4e0e0 in ?? ()
+#3  0x0000000108a4e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 75 (LWP 108366 "Audio Realtime "):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000108b4e0e0 in ?? ()
+#3  0x0000000108b4e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 74 (LWP 108398 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010a4ee0e0 in ?? ()
+#3  0x000000010a4ee0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 73 (LWP 108399 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 72 (LWP 108400 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 71 (LWP 108401 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 70 (LWP 108402 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 69 (LWP 108403 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 68 (LWP 108404 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 67 (LWP 108405 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 66 (LWP 108406 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 65 (LWP 108407 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 64 (LWP 108408 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 63 (LWP 108409 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 62 (LWP 108410 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010b0ee0e0 in ?? ()
+#3  0x000000010b0ee0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 61 (LWP 108411 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 60 (LWP 108412 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 59 (LWP 108413 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 58 (LWP 108414 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 57 (LWP 108415 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 56 (LWP 108416 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 55 (LWP 108417 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 54 (LWP 108418 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 53 (LWP 108419 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 52 (LWP 108420 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 51 (LWP 108421 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 50 (LWP 108422 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 49 (LWP 108423 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 48 (LWP 108424 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 47 (LWP 108425 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 46 (LWP 108426 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 45 (LWP 108427 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 44 (LWP 108428 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 43 (LWP 108429 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 42 (LWP 108430 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000010e9ce0e0 in ?? ()
+#3  0x000000010e9ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 41 (LWP 108431 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x000000010eacf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 40 (LWP 108432 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 39 (LWP 108433 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 38 (LWP 108434 "MediaMessagePul"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e1ce0e0 in ?? ()
+#3  0x000000011e1ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x000000011e1ce100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 37 (LWP 108436 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e3ce0e0 in ?? ()
+#3  0x000000011e3ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 36 (LWP 108437 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e4ce0e0 in ?? ()
+#3  0x000000011e4ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 35 (LWP 108438 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e5ce0e0 in ?? ()
+#3  0x000000011e5ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 34 (LWP 108439 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e6ce0e0 in ?? ()
+#3  0x000000011e6ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 33 (LWP 108440 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e7ce0e0 in ?? ()
+#3  0x000000011e7ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 32 (LWP 108441 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011e8ce0e0 in ?? ()
+#3  0x000000011e8ce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 31 (LWP 108442 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x000000011e9cf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 30 (LWP 108445 "pw-Nuendo15"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f122b8 in ?? ()
+#2  0x00007f9cbaa109c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 29 (LWP 108446 "pw-Nuendo15"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f122b8 in ?? ()
+#2  0x00007f9cba20f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 28 (LWP 108474 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011edce0c0 in ?? ()
+#3  0x000000011edce080 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 27 (LWP 108475 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x000000011eecf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 26 (LWP 108476 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011efce0e0 in ?? ()
+#3  0x000000011efce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 25 (LWP 108479 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x000000011f0cf9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 24 (LWP 108512 "MediaResultsPul"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x00007ffffe96e0e0 in ?? ()
+#3  0x00007ffffe96e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 23 (LWP 108706 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x000000010854f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 22 (LWP 108707 "session-3-intra"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 21 (LWP 108708 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011ebce0e0 in ?? ()
+#3  0x000000011ebce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 20 (LWP 108709 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012660e0e0 in ?? ()
+#3  0x000000012660e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 19 (LWP 108710 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000011ecce0e0 in ?? ()
+#3  0x000000011ecce0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 18 (LWP 108711 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000126a0e0e0 in ?? ()
+#3  0x0000000126a0e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 17 (LWP 108712 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x0000000126b0f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 16 (LWP 108714 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f0ee2a in ?? ()
+#2  0x0000000129a9f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 15 (LWP 108715 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000129b9e0e0 in ?? ()
+#3  0x0000000129b9e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x0000000129b9e100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 14 (LWP 108716 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 13 (LWP 108717 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 12 (LWP 108720 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x0000000129e9e0e0 in ?? ()
+#3  0x0000000129e9e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x0000000129e9e100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 11 (LWP 108732 "data-loop.0"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f122b8 in ?? ()
+#2  0x000000012690f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 10 (LWP 108733 "BAIOS"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012a09e0e0 in ?? ()
+#3  0x000000012a09e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 9 (LWP 108751 "Nuendo15.exe"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f00cc2 in ?? ()
+#2  0x0000000129f9f9c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 8 (LWP 108775 "CPMMListener"):
+#0  0x00007f9cf6e789e2 in ?? ()
+#1  0x00007f9cf6f00cc2 in ?? ()
+#2  0x00007f9c2bff79c8 in ?? ()
+#3  0x0000000000000000 in ?? ()
+
+Thread 7 (LWP 108778 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012a29e0e0 in ?? ()
+#3  0x000000012a29e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x000000012a29e100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 6 (LWP 108782 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012a39e0e0 in ?? ()
+#3  0x000000012a39e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x000000012a39e100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 5 (LWP 109909 "wined3d_cs"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 4 (LWP 110003 "Nuendo15.exe"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012a59e0e0 in ?? ()
+#3  0x000000012a59e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 3 (LWP 110004 "AudioPerfMeter"):
+#0  0x00007f9cf6f0c65f in ?? ()
+#1  0x0000000000000010 in ?? ()
+#2  0x000000012a69e0e0 in ?? ()
+#3  0x000000012a69e0a0 in ?? ()
+#4  0xdaf7114582b46800 in ?? ()
+#5  0x0000000000000001 in ?? ()
+#6  0x0000000000000009 in ?? ()
+#7  0x000000012a69e100 in ?? ()
+#8  0x0000000000000001 in ?? ()
+#9  0x0000000000000001 in ?? ()
+#10 0x00007f9cf6ec510d in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 2 (LWP 110005 "Nuendo15.exe"):
+#0  0x00007f9cf6f0f44d in ?? ()
+#1  0x00007f9cf6d473cf in ?? ()
+#2  0x0000000000000000 in ?? ()
+
+Thread 1 (LWP 108121 "Nuendo15.exe"):
+#0  0x00006fffebef0ec0 in ?? ()
+#1  0x000000000010dc38 in ?? ()
+#2  0x00000000000004bd in ?? ()
+#3  0x00000000270dc790 in ?? ()
+#4  0x00006fffecf0fc4f in ?? ()
+#5  0x000000003ccccccd in ?? ()
+#6  0x0000000000000000 in ?? ()
+A debugging session is active.
+
+	Inferior 1 [process 108121] will be detached.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 108121) detached]

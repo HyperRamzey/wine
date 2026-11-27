@@ -1,0 +1,14 @@
+[d2d1-dcomp-11.0 a374be16eca] d2d1: Downscale bitmaps larger than the maximum texture size.
+ 2 files changed, 104 insertions(+), 3 deletions(-)
+commit rc=0
+a374be16eca28dccc5d41e4179f65d002c6a46e7 d2d1: Downscale bitmaps larger than the maximum texture size.
+ PATCHES.md         | 12 +++++++
+ dlls/d2d1/bitmap.c | 95 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 104 insertions(+), 3 deletions(-)
+-rw-r--r-- 1 sanjxz sanjxz 7844 Nov 24 03:10 /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/upstream-ideas/ported-large-bitmap.patch
+To https://github.com/HyperRamzey/wine.git
+   df1670a2837..a374be16eca  HEAD -> d2d1-dcomp-11.0
+push rc=0
+a374be16eca28dccc5d41e4179f65d002c6a46e7	refs/heads/d2d1-dcomp-11.0
+local HEAD: a374be16eca28dccc5d41e4179f65d002c6a46e7
+N1PUSH_DONE

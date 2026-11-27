@@ -1,0 +1,7 @@
+-rwxr-xr-x 1 sanjxz sanjxz 6998859 Nov 24 03:04 /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1/i386-windows/d2d1.dll
+-rwxr-xr-x 1 sanjxz sanjxz 8201594 Nov 24 03:04 /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1/x86_64-windows/d2d1.dll
+--- installed ---
+-rw-r--r-- 1 root root 6998859 Nov 24 03:07 /opt/wine-d2d1/lib/wine/i386-windows/d2d1.dll
+-rw-r--r-- 1 root root 8201594 Nov 24 03:07 /opt/wine-d2d1/lib/wine/x86_64-windows/d2d1.dll
+backup at /opt/wine-d2d1/lib/wine/backup-bitmap-1124_030734
+N1INSTALL_DONE

@@ -1,0 +1,14 @@
+11:09:05 yield 45s before parking (launching request must land)
+11:09:50 engine: parking (SIGINT=[1067599] engine=[1067647])
+11:10:03 engine: engine gone
+11:10:03 gpu after park: 468 MiB, 11365 MiB
+11:10:06 nuendo launched (wine pid 1378423); log /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_wine.log
+11:10:06 nuendo process alive at t+61
+11:11:46 gpu while nuendo up: 541 MiB, 11291 MiB
+import: missing an image filename `/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_shot1.png' @ error/import.c/ImportImageCommand/1291.
+11:11:46 screenshot FAILED for /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_shot1.png
+import: missing an image filename `/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_shot2.png' @ error/import.c/ImportImageCommand/1291.
+11:12:16 screenshot FAILED for /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_shot2.png
+11:12:16 xwininfo failed
+11:12:19 nuendo killed; gpu after teardown: 476 MiB, 11356 MiB
+11:12:19 summary written: /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_nuendo_1123_110905_summary.txt

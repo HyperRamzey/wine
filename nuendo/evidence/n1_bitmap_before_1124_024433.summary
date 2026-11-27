@@ -1,0 +1,12 @@
+phase=before start=2026-11-24T02:44:33+03:00
+=== compile (mingw) ===
+compile rc=0
+=== wineboot (throwaway prefix) ===
+wineboot rc=124
+=== run bitmaptest ===
+wine rc=124
+--- stdout ---
+--- warn/err lines from log ---
+--- patch WARN present? ---
+0
+verdict rc=124

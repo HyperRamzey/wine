@@ -1,0 +1,15 @@
+16:04:23 crashdumps moved aside
+16:04:23 nuendo launched (wine pid 1407357); log /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_live_1123_160423_wine.log; engine left running
+16:04:23 gpu at launch: 11566 MiB, 267 MiB
+16:04:23 nuendo process alive at t+0
+16:04:44 gpu t+20s-paint: 11654 MiB, 179 MiB
+16:05:04 gpu t+40s-paint: 11485 MiB, 347 MiB
+16:05:24 gpu t+60s-paint: 11414 MiB, 418 MiB
+16:05:44 gpu t+80s-paint: 11475 MiB, 357 MiB
+16:06:04 gpu t+100s-paint: 11476 MiB, 356 MiB
+16:06:04 screenshot /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_live_1123_160423_shot1.png
+16:06:35 screenshot /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_live_1123_160423_shot2.png
+16:06:35 gpu steady-state: 11446 MiB, 387 MiB
+16:06:35 nuendo still up: yes
+16:06:35 summary: /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/evidence/n1_live_1123_160423_summary.txt
+16:06:35 N1LIVE_DONE rc=0 (Nuendo LEFT RUNNING for interactive sweep)

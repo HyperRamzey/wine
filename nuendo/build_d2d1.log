@@ -1,0 +1,27 @@
+=== make tools Tue Nov 24 02:34:47 AM MSK 2026 ===
+make: Nothing to be done for 'tools'.
+tools rc=0
+=== make dlls/d2d1 Tue Nov 24 02:34:53 AM MSK 2026 ===
+tools/winebuild/winebuild -w --staticlib -o libs/uuid/i386-windows/libuuid.a -b i686-w64-mingw32 libs/uuid/i386-windows/d2d.o \
+  libs/uuid/i386-windows/uuid.o
+tools/winegcc/winegcc -o dlls/d2d1/i386-windows/d2d1.dll --wine-objdir . -b i686-w64-mingw32 -Wl,--wine-builtin -shared \
+  /mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/wine/dlls/d2d1/d2d1.spec \
+  dlls/d2d1/i386-windows/bitmap.o dlls/d2d1/i386-windows/bitmap_render_target.o \
+  dlls/d2d1/i386-windows/brush.o dlls/d2d1/i386-windows/color_context.o \
+  dlls/d2d1/i386-windows/command_list.o dlls/d2d1/i386-windows/dc_render_target.o \
+  dlls/d2d1/i386-windows/device.o dlls/d2d1/i386-windows/effect.o dlls/d2d1/i386-windows/factory.o \
+  dlls/d2d1/i386-windows/geometry.o dlls/d2d1/i386-windows/hwnd_render_target.o \
+  dlls/d2d1/i386-windows/layer.o dlls/d2d1/i386-windows/mesh.o dlls/d2d1/i386-windows/state_block.o \
+  dlls/d2d1/i386-windows/stroke.o dlls/d2d1/i386-windows/wic_render_target.o dlls/d2d1/version.res \
+  dlls/d3d10_1/i386-windows/libd3d10_1.a libs/dxguid/i386-windows/libdxguid.a \
+  libs/uuid/i386-windows/libuuid.a dlls/gdi32/i386-windows/libgdi32.a \
+  dlls/user32/i386-windows/libuser32.a dlls/advapi32/i386-windows/libadvapi32.a \
+  dlls/d3dcompiler_47/i386-windows/libd3dcompiler.a dlls/dwrite/i386-windows/libdwrite.delay.a \
+  dlls/xmllite/i386-windows/libxmllite.delay.a dlls/ole32/i386-windows/libole32.delay.a \
+  dlls/winecrt0/i386-windows/libwinecrt0.a dlls/ucrtbase/i386-windows/libucrtbase.a \
+  dlls/kernel32/i386-windows/libkernel32.a dlls/ntdll/i386-windows/libntdll.a -Wl,--disable-stdcall-fixup
+make[1]: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild'
+make: Leaving directory '/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix/winebuild/dlls/d2d1'
+d2d1 rc=0
+ls: cannot access 'dlls/d2d1/d2d1.dll': No such file or directory
+N1BUILD_DONE

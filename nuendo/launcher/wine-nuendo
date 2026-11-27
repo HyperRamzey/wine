@@ -1,0 +1,64 @@
+#!/bin/sh
+# Run Windows software in the Nuendo prefix with the patched Wine 11.0
+# (Direct2D 1.3 + DirectComposition), leaving /usr/bin/wine and ~/.wine alone.
+#
+#   wine-nuendo ~/Downloads/Steinberg_Download_Assistant_*.exe
+#   wine-nuendo winecfg
+#   wine-nuendo "C:\\Program Files\\Steinberg\\Nuendo 15\\Nuendo15.exe"
+#
+# Override the prefix with WINEPREFIX=... if you ever want another one.
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine-nuendo}"
+WINE_OPT="/opt/wine-d2d1"
+export WINESERVER="$WINE_OPT/bin/wineserver"
+export WINELOADER="$WINE_OPT/bin/wine"
+case ":$PATH:" in
+    *:$WINE_OPT/bin:*) ;;
+    *) PATH="$WINE_OPT/bin:$PATH"; export PATH ;;
+esac
+
+# Auto-detect live XAUTHORITY if unset or stale
+if [ -z "$XAUTHORITY" ] || [ ! -f "$XAUTHORITY" ]; then
+    LIVE_XAUTH=$(ls -t /run/user/$(id -u)/xauth_* 2>/dev/null | head -1)
+    if [ -n "$LIVE_XAUTH" ] && [ -f "$LIVE_XAUTH" ]; then
+        export XAUTHORITY="$LIVE_XAUTH"
+    fi
+fi
+
+# Ensure 512 samples for PipeWire and WineASIO (required for Dolby Atmos Renderer)
+export PIPEWIRE_LATENCY="512/48000"
+export PIPEWIRE_QUANTUM="512/48000"
+export WINEASIO_PREFERRED_BUFFERSIZE="512"
+export WINEASIO_FIXED_BUFFERSIZE="1"
+export WINEASIO_AUTO_CONNECT_TARGET="G6 Creative MatrixEncoder"
+
+# Self-install WineASIO in prefix if missing or unregistered
+SYS32="$WINEPREFIX/drive_c/windows/system32"
+if [ ! -f "$SYS32/wineasio64.dll" ] || ! grep -q "wineasio64.dll" "$WINEPREFIX/system.reg" 2>/dev/null; then
+    mkdir -p "$SYS32"
+    if [ -f "$WINE_OPT/lib/wine/x86_64-windows/wineasio64.dll" ]; then
+        cp -f "$WINE_OPT/lib/wine/x86_64-windows/wineasio64.dll" "$SYS32/wineasio64.dll" 2>/dev/null || true
+        cp -f "$WINE_OPT/lib/wine/x86_64-windows/wineasio64.dll" "$SYS32/wineasio.dll" 2>/dev/null || true
+    fi
+    "$WINE_OPT/bin/wine" regsvr32 /s wineasio64.dll 2>/dev/null || true
+    cat << 'REG' | "$WINE_OPT/bin/wine" regedit - 2>/dev/null || true
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Wine\WineASIO]
+"Preferred buffersize"=dword:00000200
+"Fixed buffersize"=dword:00000001
+"Autostart server"=dword:00000000
+"Connect to hardware"=dword:00000001
+"Number of inputs"=dword:00000010
+"Number of outputs"=dword:00000010
+REG
+fi
+
+# Steinberg hangs in an infinite crash upload loop if any crashdump is pending
+CRASHDUMP_DIR="$WINEPREFIX/drive_c/users/sanjxz/Documents/Steinberg/CrashDumps"
+if [ -d "$CRASHDUMP_DIR" ] && [ -n "$(ls -A "$CRASHDUMP_DIR" 2>/dev/null)" ]; then
+    ARCHIVE_DIR="$WINEPREFIX/drive_c/users/sanjxz/Documents/Steinberg/CrashDumps_Archived"
+    mkdir -p "$ARCHIVE_DIR"
+    mv "$CRASHDUMP_DIR"/* "$ARCHIVE_DIR/" 2>/dev/null || true
+fi
+
+exec "$WINE_OPT/bin/wine" "$@"
