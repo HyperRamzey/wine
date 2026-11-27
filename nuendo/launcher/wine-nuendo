@@ -28,7 +28,7 @@ fi
 export PIPEWIRE_LATENCY="512/48000"
 export PIPEWIRE_QUANTUM="512/48000"
 export WINEASIO_PREFERRED_BUFFERSIZE="512"
-export WINEASIO_FIXED_BUFFERSIZE="1"
+export WINEASIO_FIXED_BUFFERSIZE="on"
 export WINEASIO_AUTO_CONNECT_TARGET="G6 Creative MatrixEncoder"
 
 # Self-install WineASIO in prefix if missing or unregistered
@@ -53,10 +53,20 @@ Windows Registry Editor Version 5.00
 REG
 fi
 
-# Steinberg hangs in an infinite crash upload loop if any crashdump is pending
-CRASHDUMP_DIR="$WINEPREFIX/drive_c/users/sanjxz/Documents/Steinberg/CrashDumps"
+# Steinberg hangs in an infinite crash upload loop if any crashdump is pending.
+# Derive the prefix's user directory instead of hardcoding the Unix username;
+# Documents is normally a symlink, so a plain find does not descend into it.
+CRASHDUMP_DIR="$WINEPREFIX/drive_c/users/$(basename "$HOME")/Documents/Steinberg/CrashDumps"
+if [ ! -d "$CRASHDUMP_DIR" ]; then
+    for d in "$WINEPREFIX"/drive_c/users/*/Documents/Steinberg/CrashDumps; do
+        [ -d "$d" ] || continue
+        case "$d" in */Default/*) continue ;; esac
+        CRASHDUMP_DIR="$d"
+        break
+    done
+fi
 if [ -d "$CRASHDUMP_DIR" ] && [ -n "$(ls -A "$CRASHDUMP_DIR" 2>/dev/null)" ]; then
-    ARCHIVE_DIR="$WINEPREFIX/drive_c/users/sanjxz/Documents/Steinberg/CrashDumps_Archived"
+    ARCHIVE_DIR="$(dirname "$CRASHDUMP_DIR")/CrashDumps_Archived"
     mkdir -p "$ARCHIVE_DIR"
     mv "$CRASHDUMP_DIR"/* "$ARCHIVE_DIR/" 2>/dev/null || true
 fi

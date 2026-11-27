@@ -31,7 +31,9 @@ setup; that file is the field notebook.
 - **Audio**: Creative Sound BlasterX G6, PipeWire 48 kHz, virtual
   `G6 Creative MatrixEncoder 7.1` filter chain, JBL 770NC convolver EQ.
 - **Application**: Steinberg Nuendo 15.0.40 (64-bit).
-- **Wine**: `wine-11.0`, branch `d2d1-dcomp-11.0`, HEAD `8e4aca1e49f`.
+- **Wine**: `wine-11.0`, branch `d2d1-dcomp-11.0`; the three fixes are commits
+  `df1670a2837`, `a374be16eca` and `8e4aca1e49f` (the `nuendo/` documentation
+  commit sits on top).
 - **Prefix**: 64-bit (`#arch=win64`), `$HOME/.wine-nuendo`, Wine-Mono for .NET.
 
 The display fix is specific to Xwayland servers that report a zero-sized screen
@@ -53,22 +55,24 @@ nuendo/
 ├── wineasio/                     WineASIO source, prebuilt DLLs, upstream docs
 ├── pipewire/                     G6 7.1 filter chain, 48 kHz clock, IR, LADSPA
 ├── launcher/wine-nuendo          daily-driver wrapper
-├── evidence/                     logs, screenshots, lock tests, probe output
+├── evidence/                     logs, screenshots, lock tests, crash summaries
 └── *.log                         build/verification logs
 ```
 
-The `n1_*.sh` scripts are preserved **verbatim**: they hard-code
-`/mnt/aosp/Projects/wine-nuendo` and `/opt/wine-d2d1`. Treat them as run
-records; the commands in this README are the parameterized versions.
+The `n1_*.sh` scripts are preserved as **run records**: they hard-code
+`/mnt/aosp/Projects/wine-nuendo` and `/opt/wine-d2d1` (the logs show some
+originally ran from `/mnt/aosp/Projects/Derp/hm_mod/wine-d2d1-monfix`). The
+commands in this README are the parameterized versions.
 
 ## Prerequisites
 
 Arch/CachyOS package set used here:
 
 ```bash
+# CachyOS also provides opencl-icd-loader; on plain Arch use ocl-icd (same ICD).
 sudo pacman -S --needed base-devel git mingw-w64-gcc \
   wine alsa-lib libpulse gst-plugins-base-libs \
-  opencl-icd-loader libgphoto2 vulkan-icd-loader \
+  ocl-icd libgphoto2 vulkan-icd-loader \
   pipewire pipewire-jack wireplumber ladspa \
   wine-mono wine-gecko
 ```
@@ -96,7 +100,7 @@ sudo pacman -S --needed base-devel git mingw-w64-gcc \
 git clone https://github.com/HyperRamzey/wine.git
 cd wine
 git checkout d2d1-dcomp-11.0
-git log -1 --oneline        # must be 8e4aca1e49f or newer
+git merge-base --is-ancestor 8e4aca1e49f HEAD && echo "three fixes present"
 
 ./configure --prefix=/opt/wine-d2d1 --disable-tests --enable-archs=i386,x86_64
 make -j"$(nproc)"
@@ -113,7 +117,8 @@ sudo make install
 - **Build trap**: after switching from an i386-only configure to
   `--enable-archs=i386,x86_64`, every `tools/*.o` is i386 and the 64-bit `widl`
   link fails with `i386 architecture of hash.o incompatible with i386:x86-64
-  output`. Fix: `find tools -name '*.o' -delete && make tools`.
+  output`. Fix: `find tools -name '*.o' -delete && make tools/widl/all`
+  (`make tools` is a no-op for widl on the generated Makefile).
 - `make install` also installs `loader/wine.inf` into
   `/opt/wine-d2d1/share/wine/`; it carries the branch's registry defaults. Do not
   copy DLLs without it.
@@ -125,8 +130,9 @@ sudo make install
 Verify:
 
 ```bash
-/opt/wine-d2d1/bin/wine --version    # wine-11.0-...-g<sha>, sha >= 8e4aca1e49f
+git merge-base --is-ancestor 8e4aca1e49f HEAD && echo "three fixes present"
 test -f /opt/wine-d2d1/share/wine/wine.inf && echo wine.inf OK
+/opt/wine-d2d1/bin/wine --version    # informational; the sha is baked at configure time
 ```
 
 ## Create the prefix
@@ -159,13 +165,14 @@ md5sum "$WINEPREFIX/drive_c/windows/system32/wintrust.dll"
 ```
 
 **Do not add a `wintrust` DLL override.** Loading the wine-built DLL as native
-fails with `c0000135` and was the original Nuendo crash cause. The only
-`wintrust` string that should remain in `user.reg` is the
-`Trust Providers\Software Publishing` key, not a `DllOverrides` entry:
+fails with `c0000135` and was the original Nuendo crash cause. A fresh prefix
+has no `wintrust` mention at all; after Nuendo has run, one
+`Trust Providers\Software Publishing` key may appear. That key is harmless —
+what must not exist is a `DllOverrides` entry:
 
 ```bash
-grep -c -i wintrust "$WINEPREFIX/user.reg"   # 1 is expected (Trust Providers)
-grep -A5 'DllOverrides' "$WINEPREFIX/user.reg" | grep -i wintrust || echo "no override OK"
+grep -A5 'DllOverrides' "$WINEPREFIX/user.reg" | grep -i wintrust \
+  && echo "ERROR: remove the wintrust override" || echo "no override OK"
 ```
 
 ### Keep crash dumps empty
@@ -207,10 +214,14 @@ automatically by moving them to `CrashDumps_Archived/` (reversible).
 Build it against the patched Wine:
 
 ```bash
+export PATH="/opt/wine-d2d1/bin:$PATH"   # WINECC/WINEBUILD resolve here too
 cd wineasio
 make clean
 make 64 CC=/opt/wine-d2d1/bin/winegcc
 ```
+
+`CC` overrides compilation; the link uses `WINECC` and the fake module uses
+`WINEBUILD`, which resolve from `PATH` — keep `/opt/wine-d2d1/bin` first.
 
 Install the Unix and PE halves into the fork's lib directories:
 
@@ -257,17 +268,20 @@ wine regsvr32 /s wineasio64.dll
 |---|---|---|
 | `WINEASIO_AUTO_CONNECT_TARGET` | `G6 Creative MatrixEncoder` | Port-name substring to auto-connect |
 | `WINEASIO_PREFERRED_BUFFERSIZE` | `512` | Requested buffer size |
-| `WINEASIO_FIXED_BUFFERSIZE` | `1` | Lock the buffer size (Nuendo cannot change it) |
+| `WINEASIO_FIXED_BUFFERSIZE` | `on` | Lock the buffer size (already the default) |
 | `WINEASIO_NUMBER_INPUTS` / `_OUTPUTS` | `16` / `16` | Port counts |
-| `WINEASIO_AUTOSTART_SERVER` | `0` | Do not spawn a private JACK server |
-| `WINEASIO_CONNECT_TO_HARDWARE` | `1` | Use hardware latency ranges when present |
+| `WINEASIO_AUTOSTART_SERVER` | `off` | Do not spawn a private JACK server |
+| `WINEASIO_CONNECT_TO_HARDWARE` | `on` | Auto-connect to physical hardware ports when no target matches (latency uses `range.max` regardless) |
+
+The three boolean variables accept only `on`/`off`; `1`/`0` are silently
+ignored. The registry DWORDs above still use 1/0.
 
 ### What the bundled `asio.c` changes
 
-- `get_jack_output_ports()` reads `WINEASIO_AUTO_CONNECT_TARGET` first, then
-  falls back to `G6 Creative MatrixEncoder`. When the virtual node is found, it
-  reorders its ports to Steinberg's 7.1 order and connects there instead of to
-  physical ALSA ports. If the filter chain is not running, it falls back to the
+- `get_jack_output_ports()` reads `WINEASIO_AUTO_CONNECT_TARGET` first and uses
+  the matching ports as-is. Otherwise it tries `G6 Creative MatrixEncoder`,
+  reorders that node's ports to Steinberg's 7.1 order, and connects there
+  instead of to physical ALSA ports. If neither is found, it falls back to the
   physical `JackPortIsPhysical | JackPortIsInput` ports as before.
 - `GetLatencies()` reports `(range.max > 0 ? range.max : 0) + buffer_size`.
   With the G6 chain that is 1024 samples **21.333 ms** at 48 kHz; without a
@@ -334,7 +348,8 @@ pw-cli ls Node | grep -i -A2 'g6\|matrix'
 ```bash
 systemctl --user restart pipewire pipewire-pulse wireplumber
 pw-cli ls Node | grep -i -A4 g6_ct_downmix
-pactl list short sinks | grep -i matrix
+pactl list short sinks | grep -i g6_ct_downmix
+pactl list sinks | grep -i -A3 'G6 Creative MatrixEncoder'
 pw-link -l | grep -i g6
 ```
 
@@ -344,7 +359,9 @@ The author's live check reported both `g6_ct_downmix` and
 ## Launcher
 
 ```bash
+mkdir -p ~/.local/bin
 install -m755 launcher/wine-nuendo ~/.local/bin/wine-nuendo
+# ensure ~/.local/bin is on PATH (this machine adds it from ~/.bashrc)
 wine-nuendo --version
 wine-nuendo "C:\\Program Files\\Steinberg\\Nuendo 15\\Nuendo15.exe"
 ```
@@ -356,10 +373,11 @@ wine-nuendo "C:\\Program Files\\Steinberg\\Nuendo 15\\Nuendo15.exe"
 2. Re-detects a live `XAUTHORITY` under `/run/user/$UID/xauth_*` if unset/stale.
 3. Exports `PIPEWIRE_LATENCY=512/48000`, `PIPEWIRE_QUANTUM=512/48000`,
    `WINEASIO_PREFERRED_BUFFERSIZE=512`,
-   `WINEASIO_FIXED_BUFFERSIZE=1` and
+   `WINEASIO_FIXED_BUFFERSIZE=on` and
    `WINEASIO_AUTO_CONNECT_TARGET="G6 Creative MatrixEncoder"`.
-4. Self-installs WineASIO into the prefix, runs `regsvr32 /s wineasio64.dll`
-   and writes the WineASIO registry keys when they are missing.
+4. Self-installs WineASIO into the prefix when the DLL or its registration is
+   missing, runs `regsvr32 /s wineasio64.dll`, and writes the WineASIO registry
+   keys.
 5. Moves pending Steinberg crash reports to `CrashDumps_Archived/`.
 6. `exec`s `/opt/wine-d2d1/bin/wine "$@"`.
 
@@ -421,7 +439,8 @@ oversized: pixel=20000x64
 RESULT: OVERSIZED-USABLE, logical size kept
 ```
 
-Expected stderr, exactly one line:
+Expected stderr to contain exactly one matching line (other fixme/trace lines
+are normal):
 
 ```text
 warn:d2d:... Bitmap 20000x64 exceeds the maximum texture size, downscaling to 16384x52
@@ -473,16 +492,17 @@ Expected: `SUCCESS! 2000 cycles completed with system SRW locks!`
 ### 4. Nuendo live run
 
 ```bash
-setsid nohup ./n1_nuendo_live_test.sh >/dev/null 2>&1 </dev/null &
+setsid nohup bash ./n1_nuendo_live_test.sh >/dev/null 2>&1 </dev/null &
 ```
 
 The script moves pending crash dumps aside, launches Nuendo with the engine
 still up, samples GPU memory, captures two screenshots and writes a summary
 under `evidence/`. It hard-codes the author's paths
 (`EV=/mnt/aosp/Projects/wine-nuendo/evidence`,
-`XAUTHORITY=/run/user/1000/xauth_*`); edit those constants before reusing it.
-`n1_nuendo_render_test.sh` is the parked-engine variant used when VRAM is tight
-(it stops and restarts the local inference engine).
+`XAUTHORITY=/run/user/1000/xauth_KAINlv`, the live author's Xauthority file);
+edit those constants before reusing it. `n1_nuendo_render_test.sh` is the
+parked-engine variant used when VRAM is tight (it stops and restarts the local
+inference engine).
 
 **Screenshots under rootless Xwayland**: ImageMagick `import` and
 `ffmpeg -f x11grab` return black frames, because the X root window is not where
@@ -549,7 +569,9 @@ proof of that failure mode, not as UI evidence.
 
 The display fix is also extracted as
 `winex11-synthesize-fallback-monitor.patch`; the bitmap and SRW patches are in
-`upstream-ideas/`. The exact run scripts, build logs, probe output, screenshots
+`upstream-ideas/`. The exact run scripts, build logs, screenshots, test sources
 and crash summaries used to verify all of the above are under `evidence/` and
-the `*.log` files in this directory.
+the `*.log` files in this directory. The display probe output itself was left
+in `/tmp/monprobe/` on the author's machine and is not part of this bundle;
+`monprobe.c` reproduces it.
 
